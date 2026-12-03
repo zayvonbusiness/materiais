@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu plano comercial 2027 de trás para frente · Maiky Miguel · Zayvon</title>
+<meta name="description" content="Da meta de vendas até a verba de anúncio: a conta de trás para frente, os cenários, o plano de 90 dias e a rotina da semana. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#116BF8; --azul-medio:#052698; --azul-escuro:#031452; --ciano:#21BCEE;
+    --cinza:#5A6072; --cinza-claro:#878EA0; --fundo:#FFFFFF; --fundo-2:#F4F7FB;
+    --linha:#DCE3EB; --verde:#1F8A4C; --vermelho:#C8372D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--cinza);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro);line-height:1.15;margin:0}
+  h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:16px}
+  h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  p{margin:0 0 14px}
+  strong{color:var(--azul-escuro)}
+  .mark{background:linear-gradient(transparent 58%, rgba(33,188,238,.55) 58%);padding:0 2px}
+  .eyebrow{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+
+  /* capa (escura, com a logo) */
+  .capa{background:var(--azul-escuro);padding:40px 0 56px;border-bottom:4px solid var(--azul)}
+  .capa .logo{height:26px;display:block;margin-bottom:44px}
+  .capa .eyebrow{color:var(--ciano)}
+  .capa .mark{background:none;color:var(--ciano);padding:0}
+  .capa .promessa{font-size:20px;color:#C9D6EE;margin-top:18px;max-width:640px}
+  .tempo{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px}
+
+  section{padding:48px 0;border-bottom:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+  .passo{background:var(--fundo-2);border-radius:14px;padding:20px}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px "Instrument Sans",sans-serif;margin-bottom:10px}
+
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--azul-medio);background:var(--fundo-2);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+  .bloco{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .bloco p:last-child{margin:0}
+  ol.how,ul.how{margin:8px 0 0;padding-left:22px}
+  ol.how li,ul.how li{margin-bottom:8px}
+  .aviso{font-size:15px;color:var(--cinza-claro)}
+
+  .degrau{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-top:1px dashed var(--linha)}
+  .degrau:first-of-type{border-top:0}
+  .num{width:72px;height:72px;border-radius:16px;background:var(--azul-medio);color:#fff;display:grid;place-items:center;font:700 32px "Instrument Sans",sans-serif}
+  .degrau.ult .num{background:var(--azul)}
+
+  /* calculadora */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+  .calc label{font-size:14px;font-weight:600;color:var(--azul-medio)}
+  .calc input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;font:500 17px "Instrument Sans",sans-serif;color:var(--azul-escuro)}
+  .calc input:focus{outline:2px solid var(--azul);border-color:transparent}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--fundo-2);border-radius:14px;padding:16px}
+  .card .k{font-size:13px;color:var(--cinza-claro)}
+  .card .v{font:700 26px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+  .card.destaque{background:var(--azul)} .card.destaque .k{color:#D8E6FF} .card.destaque .v{color:#fff}
+  .leitura{margin-top:16px}
+
+  /* diagnóstico */
+  .perg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .perg input{margin-top:4px;width:20px;height:20px;accent-color:var(--azul);flex:none}
+  .perg:has(input:checked){background:var(--fundo-2);border-color:var(--azul)}
+  .nota{font:700 28px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl{overflow-x:auto}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+  th{color:var(--azul-medio);font-weight:600;background:var(--fundo-2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+  .prompt{border:1px solid var(--linha);border-radius:14px;padding:18px;margin:16px 0}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;background:var(--fundo-2);border-radius:10px;padding:14px;margin:10px 0 12px;font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(.93)} .btn.grande{font-size:17px;padding:14px 26px}
+
+  /* quem preparou */
+  .autor{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center}
+  .autor img{width:160px;height:160px;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block;border:4px solid var(--fundo-2)}
+  .autor .nome{font:700 24px "Instrument Sans",sans-serif;color:var(--azul-escuro);margin-bottom:2px}
+  .autor .cargo{color:var(--azul);font-weight:600;margin-bottom:12px}
+
+  .proximo{background:var(--azul-escuro);color:#fff;border-radius:18px;padding:32px;margin:48px 0}
+  .proximo h2{color:#fff}
+  .proximo p{color:#D2DDF2;margin:0}
+  .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+
+  footer{background:var(--azul-escuro);padding:32px 0 44px;font-size:14px;color:#9FB0D0}
+  footer img{height:22px;display:block;margin-bottom:14px}
+  @media (max-width:560px){.degrau{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:26px}.proximo{padding:24px}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:150px;height:150px}}
+
+  /* figura e caminho com logos */
+  .fig{margin:18px 0;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
+  .fig img{width:100%;display:block}
+  .fig figcaption{padding:10px 16px;font-size:14px;color:var(--cinza);border-top:1px solid var(--linha)}
+  .caminho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .caminho .n{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--azul-escuro);font-size:15px}
+  .caminho .n img{height:24px;width:auto}
+  .caminho .n.ok{background:var(--azul);border-color:var(--azul);color:#fff}
+  .caminho .s{color:#F26A1B;font-weight:800;font-size:22px;line-height:1}
+  .caminho.peq .n{font-size:14px;padding:6px 10px}
+  .regras{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:12px;padding:12px 16px;margin:14px 0}
+  .regras p{margin:0}
+  /* foto do autor: maior, sem corte e sem círculo (só cantos levemente arredondados) */
+  .autor{grid-template-columns:280px 1fr;gap:36px;align-items:start}
+  .autor img{width:280px;height:auto;object-fit:contain;object-position:center;border-radius:18px;border:0;box-shadow:0 10px 28px rgba(3,20,82,.14)}
+  @media (max-width:760px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(280px,78%)}}
+  /* calculadora */
+  td input[type=number]{width:100%;min-width:70px;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font:500 15px "Instrument Sans",sans-serif;color:var(--azul-escuro);background:#fff}
+  td input[type=number]:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+  @page{size:A4;margin:12mm 12mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;line-height:1.38}
+    .capa{padding:14px 0 16px}.capa .logo{margin-bottom:14px;height:20px}
+    h1{font-size:26px}h2{font-size:18px;margin-bottom:8px}h3{font-size:13.5px;margin-bottom:4px}
+    section{padding:12px 0}
+    .degrau,.prompt,.bloco,.tbl,.passo,.autor,.proximo,.fig{break-inside:avoid}
+    .prompt .btn,.btn.copiar{display:none}
+    footer{padding:10px 0 8px}a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <img class="logo" src="logo-branca.png" alt="Zayvon">
+    <div class="eyebrow">Material gratuito · Maiky Miguel</div>
+    <h1>O seu plano comercial 2027, <span class="mark">de trás para frente</span></h1>
+    <p class="promessa">Da meta de vendas até quanto investir em anúncio por mês: a calculadora, o teste de cenários, o plano de 90 dias e a rotina da semana, com os comandos para o Claude prontos para copiar.</p>
+    <span class="tempo">Leitura de 10 minutos · a conta da sua meta você faz hoje</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>A conta, em uma imagem</h2>
+    <figure class="fig">
+      <img src="diagrama-plano.png" alt="Funil de exemplo: 600 leads, 60 reuniões, 30 propostas, 10 vendas e a pergunta sobre quanto investir por mês">
+      <figcaption>Exemplo com números ilustrativos. A venda é o fim do caminho; o plano começa por ela e volta etapa por etapa.</figcaption>
+    </figure>
+  </section>
+
+  <section id="ideia">
+    <div class="eyebrow">A ideia</div>
+    <h2>"Vender mais" é desejo. Plano é uma conta</h2>
+    <p>Quando a meta é só "vender mais", o time não sabe quantas reuniões precisa fazer na semana e ninguém sabe quanto investir. Fazendo a conta de trás para frente, cada etapa ganha um número, um responsável e uma data para conferir.</p>
+    <div class="bloco"><p><strong>Palavras usadas aqui.</strong> <strong>Lead</strong> é a pessoa que deixou o contato pedindo algo. <strong>Reunião</strong> é a conversa marcada que aconteceu. <strong>Proposta</strong> é o preço enviado. <strong>Venda</strong> é o contrato fechado.</p></div>
+  </section>
+
+  <section id="passos">
+    <div class="eyebrow">O passo a passo</div>
+    <h2>Seis passos, da meta à rotina</h2>
+
+    <div class="degrau">
+      <div class="num">1</div>
+      <div>
+        <h3>Levante os seus números</h3>
+        <p>Use os últimos 3 a 6 meses. Eles estão no CRM, na planilha do comercial, na agenda e na conta de anúncio.</p>
+        <div class="tbl"><table>
+          <tr><th>Número</th><th>Onde costuma estar</th></tr>
+          <tr><td>Quantos leads chegaram</td><td>Formulários, CRM, conversas recebidas</td></tr>
+          <tr><td>Quantas reuniões aconteceram</td><td>Agenda do time comercial</td></tr>
+          <tr><td>Quantas propostas foram enviadas</td><td>CRM ou pasta de propostas</td></tr>
+          <tr><td>Quantas vendas fecharam e o valor médio</td><td>Contratos ou financeiro</td></tr>
+          <tr><td>Quanto foi investido em anúncio</td><td>Conta de anúncio (Google, LinkedIn, Meta)</td></tr>
+        </table></div>
+        <p class="aviso">Não tem algum número? Comece com uma estimativa, <strong>escreva que é estimativa</strong> e meça de verdade em janeiro.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">2</div>
+      <div>
+        <h3>Faça a conta de trás para frente</h3>
+        <p>Preencha com os seus números. O que aparece em cinza é valor de exemplo.</p>
+        <div class="tbl"><table id="calc1">
+          <tr><th>O que você precisa informar</th><th>Seu número</th></tr>
+          <tr><td>Meta de vendas por mês</td><td><input type="number" min="0" inputmode="numeric" placeholder="10" aria-label="Meta de vendas por mês"></td></tr>
+          <tr><td>De quantas propostas sai 1 venda</td><td><input type="number" min="1" step="0.1" inputmode="decimal" placeholder="3" aria-label="Propostas por venda"></td></tr>
+          <tr><td>De quantas reuniões sai 1 proposta</td><td><input type="number" min="1" step="0.1" inputmode="decimal" placeholder="2" aria-label="Reuniões por proposta"></td></tr>
+          <tr><td>De quantos leads sai 1 reunião</td><td><input type="number" min="1" step="0.1" inputmode="decimal" placeholder="10" aria-label="Leads por reunião"></td></tr>
+          <tr><td>Quanto custa cada lead no anúncio (R$)</td><td><input type="number" min="0" step="0.01" inputmode="decimal" placeholder="20" aria-label="Custo por lead"></td></tr>
+          <tr><td>Valor médio de uma venda (R$)</td><td><input type="number" min="0" step="0.01" inputmode="decimal" placeholder="8000" aria-label="Valor médio da venda"></td></tr>
+        </table></div>
+        <div class="tbl"><table id="res1">
+          <tr><th>O que a sua meta pede</th><th>Resultado</th></tr>
+          <tr><td>Propostas por mês</td><td class="n">–</td></tr>
+          <tr><td>Reuniões por mês</td><td class="n">–</td></tr>
+          <tr><td>Leads por mês</td><td class="n">–</td></tr>
+          <tr><td>Reuniões por semana</td><td class="n">–</td></tr>
+          <tr><td><strong>Verba de anúncio por mês</strong></td><td class="n">–</td></tr>
+          <tr><td><strong>Verba de anúncio no ano</strong></td><td class="n">–</td></tr>
+          <tr><td>Anúncio gasto para cada venda</td><td class="n">–</td></tr>
+          <tr><td>Vendas no ano, em reais, se a meta for batida</td><td class="n">–</td></tr>
+        </table></div>
+        <p class="aviso">A verba considera que todos os leads vêm de anúncio. Se parte vem de indicação ou da sua base, desconte antes. Anúncio gasto não inclui equipe, ferramentas nem impostos.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">3</div>
+      <div>
+        <h3>Teste cenários antes de gastar</h3>
+        <p>A tabela abaixo usa os números do passo 2 e mostra quanto a verba do mês muda se cada etapa melhorar um pouco.</p>
+        <div class="tbl"><table id="res2">
+          <tr><th>Cenário</th><th>Leads por mês</th><th>Verba por mês</th></tr>
+          <tr><td>Como está hoje</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><td>Fechar venda com 1 proposta a menos</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><td>Gerar proposta com meia reunião a menos</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><td>Marcar reunião com 2 leads a menos</td><td class="n">–</td><td class="n">–</td></tr>
+        </table></div>
+        <p id="leitura" class="aviso"></p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">4</div>
+      <div>
+        <h3>Ache a etapa que trava</h3>
+        <p>Escolha uma etapa por vez. Mexer em tudo junto não deixa saber o que funcionou.</p>
+        <div class="tbl"><table>
+          <tr><th>O que você vê</th><th>Onde olhar primeiro</th><th>Primeiro ajuste</th></tr>
+          <tr><td>Chega pouco lead</td><td>Anúncio e página</td><td>Testar 3 anúncios com problemas diferentes</td></tr>
+          <tr><td>Chega lead e quase ninguém marca reunião</td><td>Filtro e rapidez do retorno</td><td>Perguntas no formulário e primeiro contato no mesmo dia</td></tr>
+          <tr><td>Reunião acontece e não vira proposta</td><td>Quem está entrando na agenda</td><td>Confirmar decisão, verba e prazo antes de marcar</td></tr>
+          <tr><td>Proposta enviada e não fecha</td><td>Retorno depois do preço</td><td>Marcar a conversa de resposta no momento do envio</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">5</div>
+      <div>
+        <h3>Peça ao Claude o plano de 90 dias</h3>
+        <p>O Claude é um programa de inteligência artificial que responde ao que você pede em português. Copie, preencha o que está entre colchetes e envie.</p>
+        <div class="prompt">
+          <span class="tag">Comando para o Claude montar o plano de 90 dias</span>
+<pre>Você é especialista em planejamento comercial de empresas que vendem para empresas. Monte o meu plano para o primeiro trimestre de 2027, em português simples.
+
+Minha meta: [NÚMERO] vendas por mês, com valor médio de R$ [VALOR].
+Hoje: [NÚMERO] leads, [NÚMERO] reuniões, [NÚMERO] propostas e [NÚMERO] vendas por mês.
+Investimento atual em anúncio: R$ [VALOR] por mês.
+O que vendo e para quem: [2 FRASES].
+Quem está no time: [PESSOAS E FUNÇÕES].
+
+Entregue:
+1. A conta de trás para frente, mostrando cada divisão.
+2. A etapa que mais trava e por quê.
+3. Metas de janeiro, fevereiro e março, subindo aos poucos.
+4. No máximo 3 ações por mês, cada uma com responsável e data.
+
+Regras: use só os números que eu passei. Se faltar algum, pergunte. Se precisar estimar, escreva "estimativa" ao lado. Não prometa resultado.</pre>
+          <button class="btn copiar" type="button">Copiar comando</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="degrau ult">
+      <div class="num">6</div>
+      <div>
+        <h3>Defina a rotina da semana, com responsável</h3>
+        <div class="tbl"><table>
+          <tr><th>Quando</th><th>O que conferir</th><th>Responsável</th></tr>
+          <tr><td>Segunda, 15 minutos</td><td>Leads, reuniões, propostas e vendas da semana anterior, contra a meta</td><td>[NOME DO COMERCIAL]</td></tr>
+          <tr><td>Quarta, 15 minutos</td><td>De qual anúncio vieram as reuniões e o que pausar</td><td>[NOME DE QUEM CUIDA DO ANÚNCIO]</td></tr>
+          <tr><td>Sexta, 15 minutos</td><td>Propostas paradas: quem retorna e quando</td><td>[NOME DO COMERCIAL]</td></tr>
+          <tr><td>Último dia útil do mês</td><td>Refazer a conta do passo 2 com as taxas reais do mês</td><td>[DONO OU DIRETOR]</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Comando para o Claude ler a semana</span>
+<pre>Vou te passar os números da semana do meu comercial. Em português simples:
+1. Diga se estou no ritmo da meta do mês, e por quanto.
+2. Aponte a etapa mais fraca.
+3. Sugira 1 ajuste para a próxima semana, com responsável.
+
+Regras: use só os números que eu passar. Com poucos dados, avise que é uma pista e não uma conclusão.
+
+Meta do mês: [NÚMERO] vendas
+Na semana: [NÚMERO] leads · [NÚMERO] reuniões · [NÚMERO] propostas · [NÚMERO] vendas · R$ [VALOR] em anúncio</pre>
+          <button class="btn copiar" type="button">Copiar comando</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <div class="eyebrow">Cuidados</div>
+    <h2>O que a conta não faz sozinha</h2>
+    <div class="bloco"><p><strong>A conta mostra o caminho, não garante a venda.</strong> O resultado depende do que você vende, do público, da verba e do time.</p></div>
+    <p class="aviso"><strong>Não deixe a inteligência artificial inventar a sua taxa.</strong> Sem o número real, marque como estimativa.</p>
+    <p class="aviso"><strong>Dados:</strong> não cole no Claude nome, telefone ou e-mail de cliente. Para este plano bastam os totais.</p>
+  </section>
+
+  <section id="autor">
+    <div class="eyebrow">Quem preparou este material</div>
+    <div class="autor">
+      <img src="foto-maiky.png" alt="Maiky Miguel">
+      <div>
+        <div class="nome">Maiky Miguel</div>
+        <div class="cargo">Zayvon Assessoria</div>
+        <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
+        <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
+        <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="proximo">
+    <h2>O próximo passo</h2>
+    <p>Se quiser olhar a conta da sua meta junto, é só pedir uma conversa.</p>
+    <p style="margin-top:20px"><a class="btn grande" href="https://cal.com/maiky-miguel-rh5mjb/40min?overlayCalendar=true" target="_blank" rel="noopener">Pedir uma conversa</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-branca.png" alt="Zayvon">
+    <span>Maiky Miguel · Zayvon Assessoria</span>
+    <p style="margin-top:12px">Material gratuito. Este material não promete resultado. Os valores são exemplos para você adaptar. Claude, Google e LinkedIn são marcas de seus respectivos donos.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const pre = b.parentElement.querySelector('pre');
+    const label = b.textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = label, 1800); };
+    const manual = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: aperte Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(ok).catch(manual); else manual();
+  }));
+
+  //CALC_INICIO
+  function num(v) { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) && x > 0 ? x : 0; }
+  function teto(x) { return Math.ceil(x - 1e-9); }
+  function plano(meta, pv, rp, lr, cpl, ticket) {
+    const m = num(meta), a = num(pv), b = num(rp), c = num(lr), k = num(cpl), t = num(ticket);
+    if (m <= 0 || a < 1 || b < 1 || c < 1) return null;
+    const propostas = teto(m * a), reunioes = teto(propostas * b), leads = teto(reunioes * c);
+    const verba = k > 0 ? Math.round(leads * k) : null;
+    return { propostas, reunioes, leads, semana: teto(reunioes * 12 / 52), verba,
+             verbaAno: verba === null ? null : verba * 12,
+             porVenda: verba === null ? null : Math.round(verba / m),
+             anoVendas: t > 0 ? Math.round(m * t * 12) : null };
+  }
+  function cenarios(meta, pv, rp, lr, cpl) {
+    const a = num(pv), b = num(rp), c = num(lr);
+    const casos = [[a, b, c], [Math.max(1, a - 1), b, c], [a, Math.max(1, b - 0.5), c], [a, b, Math.max(1, c - 2)]];
+    if (!plano(meta, a, b, c, cpl, 0)) return null;
+    return casos.map(x => { const r = plano(meta, x[0], x[1], x[2], cpl, 0); return { leads: r.leads, verba: r.verba }; });
+  }
+  //CALC_FIM
+  const R = n => n === null ? '–' : 'R$ ' + n.toLocaleString('pt-BR');
+  const N = n => n.toLocaleString('pt-BR');
+  function atualizar() {
+    const v = [...document.querySelectorAll('#calc1 input')].map(i => i.value);
+    const r = plano(v[0], v[1], v[2], v[3], v[4], v[5]);
+    const cel = [...document.querySelectorAll('#res1 td.n')];
+    const cel2 = [...document.querySelectorAll('#res2 td.n')];
+    const txt = document.getElementById('leitura');
+    if (!r) { cel.concat(cel2).forEach(c => c.textContent = '–'); txt.textContent = ''; return; }
+    [N(r.propostas), N(r.reunioes), N(r.leads), N(r.semana), R(r.verba), R(r.verbaAno), R(r.porVenda), R(r.anoVendas)].forEach((x, i) => cel[i].textContent = x);
+    const s = cenarios(v[0], v[1], v[2], v[3], v[4]);
+    s.forEach((x, i) => { cel2[i * 2].textContent = N(x.leads); cel2[i * 2 + 1].textContent = R(x.verba); });
+    const nomes = ['fechar a venda', 'gerar a proposta', 'marcar a reunião'];
+    const ganhos = s.slice(1).map(x => s[0].leads - x.leads), maior = Math.max(...ganhos);
+    txt.textContent = maior > 0 ? 'Nestes cenários, melhorar a etapa de "' + nomes[ganhos.indexOf(maior)] + '" é o que mais reduz os leads necessários. Veja também qual das três é mais fácil de mudar no seu time.' : '';
+  }
+  document.querySelectorAll('#calc1 input').forEach(i => i.addEventListener('input', atualizar));
+</script>
+</body>
+</html>
