@@ -64,6 +64,9 @@
   .two { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; align-items:start; }
   .checks { list-style:none; display:flex; flex-direction:column; margin-top:52px; }
   .checks li { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.4; }
+  .checks li.sub { font-weight:700; color:var(--blue); padding-top:24px; border-top:0; }
+  .checks li.sub:first-child { padding-top:0; }
+  .checks li.sub::before { display:none; }
   .checks li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex:none; margin-top:7px; }
 
   /* funil em azul */
@@ -185,7 +188,7 @@
     <h1><span id="first">Thaís</span>, o site da Mycelium no ar<br> e o seu trabalho <span class="blue">encontrado no Google.</span></h1>
     <p>Criação do site, domínio vinculado, hospedagem, Google Meu Negócio e tráfego pago em todas as plataformas. Montado e operado pela Zayvon.</p>
     <div class="facts">
-      <div><b>R$ 997</b><span>site e Google Meu Negócio, pagamento único</span></div>
+      <div><b>R$ 997</b><span>criação do site completa, pagamento único</span></div>
       <div><b>R$ 600/mês</b><span>tráfego pago em todas as plataformas</span></div>
       <div><b>3 meses grátis</b><span>de hospedagem, depois R$ 35/mês</span></div>
     </div>
@@ -194,7 +197,7 @@
   <section id="entrega" class="band"><div class="wrap">
     <div class="center">
       <span class="tag">O que você recebe</span>
-      <h2>Seu site no ar, <span class="blue">seu negócio no Google.</span></h2>
+      <h2>Dois serviços: <span class="blue">site e tráfego pago.</span></h2>
       <p>Você cuida dos projetos. A Zayvon cuida do site, do Google e dos anúncios.</p>
     </div>
     <div class="tiles">
@@ -204,32 +207,23 @@
         <span class="chip">R$ 997 · pagamento único</span>
         <div class="two">
           <div>
-            <h3>Criação do seu site</h3>
-            <p>O site da Mycelium, criado pela Zayvon para apresentar o seu trabalho em arquitetura e interiores e transformar visita em contato.</p>
+            <h3>Criação do site</h3>
+            <p>Um serviço só: o site da Mycelium criado e no ar, com domínio vinculado, hospedagem e o perfil no Google e no Google Maps configurado dentro das regras do Google.</p>
           </div>
           <ul class="checks">
+            <li class="sub">Site</li>
             <li>Design e textos do site criados pela Zayvon</li>
             <li>Apresentação da Mycelium e dos serviços de arquitetura e interiores</li>
             <li>Espaço para os seus projetos, com as fotos que você enviar</li>
             <li>Botão de WhatsApp e área de contato</li>
             <li>Funciona bem no celular e no computador</li>
-            <li>Vinculação do seu domínio</li>
-            <li>Hospedagem da Zayvon</li>
             <li>Título, descrição e imagem do link para quando ele for compartilhado</li>
             <li>Duas rodadas de ajustes depois da entrega</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="tile">
-        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-        <span class="chip">Incluído nos R$ 997</span>
-        <div class="two">
-          <div>
-            <h3>Configuração do Google Meu Negócio</h3>
-            <p>O perfil da Mycelium no Google e no Google Maps, configurado dentro das regras do próprio Google.</p>
-          </div>
-          <ul class="checks">
+            <li class="sub">Domínio e hospedagem</li>
+            <li>Vinculação do seu domínio à hospedagem da Zayvon</li>
+            <li>3 meses de hospedagem gratuita</li>
+            <li>A partir do 4º mês, R$ 35 por mês</li>
+            <li class="sub">Google Meu Negócio</li>
             <li>Criação ou ajuste do perfil da empresa</li>
             <li>Nome, categoria e descrição dentro das regras do Google</li>
             <li>Serviços cadastrados</li>
@@ -237,22 +231,6 @@
             <li>Telefone, horário e link do site</li>
             <li>Fotos dos seus projetos no perfil</li>
             <li>Acompanhamento da verificação do perfil</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="tile">
-        <div class="top"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg></div>
-        <span class="chip">3 meses grátis</span>
-        <div class="two">
-          <div>
-            <h3>Hospedagem do site</h3>
-            <p>O site fica na hospedagem da Zayvon. Os três primeiros meses são por nossa conta.</p>
-          </div>
-          <ul class="checks">
-            <li>3 meses de hospedagem gratuita</li>
-            <li>A partir do 4º mês, R$ 35 por mês</li>
-            <li>Seu domínio vinculado à hospedagem</li>
           </ul>
         </div>
       </article>
@@ -287,11 +265,11 @@
     <div class="center">
       <span class="tag">Investimento</span>
       <h2>Valores claros, <span class="blue">sem letra miúda.</span></h2>
-      <p>Um valor único para o site e o Google, e uma mensalidade para o tráfego pago. A verba dos anúncios você define e paga direto às plataformas.</p>
+      <p>Um valor único para a criação do site e uma mensalidade para o tráfego pago. A verba dos anúncios você define e paga direto às plataformas.</p>
     </div>
     <div class="price">
       <div class="p main">
-        <small>Site · pagamento único</small>
+        <small>Criação do site · pagamento único</small>
         <div class="val"><sup>R$</sup>997</div>
         <ul class="lines">
           <li><span>Criação do site</span><b>Incluído</b></li>
@@ -317,7 +295,7 @@
     </div>
     <div class="terms">
       <span>3 meses de hospedagem grátis</span>
-      <span>Google Meu Negócio incluído</span>
+      <span>Domínio vinculado ao seu site</span>
       <span>Verba de anúncios definida por você, paga direto às plataformas</span>
     </div>
   </section>
