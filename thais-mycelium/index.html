@@ -80,7 +80,7 @@
   /* equipe */
   .team { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:64px; max-width:760px; margin-left:auto; margin-right:auto; }
   .person { background:#111; border-radius:12px; overflow:hidden; }
-  .person img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; }
+  .person img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
   .person div { padding:20px 20px 24px; }
   .person small { display:block; color:var(--blue-lt); font-size:15px; font-weight:500; }
   .person b { display:block; font-weight:500; font-size:22px; letter-spacing:.02em; text-transform:uppercase; color:#fff; margin-top:4px; }
@@ -342,8 +342,8 @@
       <p>Dois sócios acompanhando de perto o seu site e os seus anúncios.</p>
     </div>
     <div class="team">
-      <figure class="person"><img src="pedro-lucas.png" alt="Pedro Lucas"><div><small>Design &amp; Operações</small><b>Pedro Lucas</b></div></figure>
-      <figure class="person"><img src="maiky-miguel.png" alt="Maiky Miguel"><div><small>Marketing &amp; Expansão</small><b>Maiky Miguel</b></div></figure>
+      <figure class="person"><img src="pedro-lucas.png?v=2" alt="Pedro Lucas"><div><small>Design &amp; Operações</small><b>Pedro Lucas</b></div></figure>
+      <figure class="person"><img src="maiky-miguel.png?v=2" alt="Maiky Miguel"><div><small>Marketing &amp; Expansão</small><b>Maiky Miguel</b></div></figure>
     </div>
   </div></section>
 
@@ -400,7 +400,7 @@
   const nome = (q.get('para') || 'Thaís').split(' ')[0];
   document.getElementById('first').textContent = nome;
   document.getElementById('first2').textContent = nome;
-  const wa = (q.get('wa') || '5532988139103').replace(/\D/g, '');
+  const wa = (q.get('wa') || '5511978285513').replace(/\D/g, '');
   document.querySelectorAll('.wa').forEach(a => a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Quero aprovar a proposta da Zayvon.'));
   document.querySelectorAll('.wa-chat').forEach(a => { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Vi a proposta da Zayvon e queria conversar.'); a.target = '_blank'; a.rel = 'noopener'; });
   if (q.has('pdf')) {
