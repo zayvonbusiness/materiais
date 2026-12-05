@@ -17,81 +17,55 @@ body{background:#fff;color:var(--ink);font-family:"Instrument Sans",Arial,sans-s
 h1,h2{font-weight:400}
 .tag{display:block;font-family:"GT Planar","Instrument Sans",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 
-.tela{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
-.marca{background:var(--ink);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;position:sticky;top:0;height:100vh}
-.marca img{height:20px;width:max-content;filter:brightness(0) invert(1)}
-.marca .tag{color:#C7CEDA;margin-bottom:24px}
-.marca h1{font-size:clamp(34px,3.7vw,58px);line-height:1.04;letter-spacing:-.035em}
-.azul{color:var(--blue-lt)}
-.fatos{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #fff}
-.fatos div{padding:20px 12px 0 0}
-.fatos div+div{padding-left:20px;border-left:1px solid #333}
-.fatos b{display:block;font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
-.fatos span{font-size:14px;color:#C7CEDA;line-height:1.35;display:block;margin-top:6px}
-
-main{display:flex;align-items:center;justify-content:center;padding:56px 32px;min-width:0}
-.caixa{width:100%;max-width:540px;animation:entra .45s var(--ease)}
+/* layout: topo com a marca, conteúdo centralizado, botões grandes de selecionar */
+body{min-height:100vh;display:flex;flex-direction:column;background:#FCFCFD}
+header{background:var(--ink);display:flex;justify-content:center;align-items:center;height:84px;flex:none}
+header img{height:22px;filter:brightness(0) invert(1)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 24px 40px}
+.caixa{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;animation:entra .4s var(--ease)}
+.meio{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;padding:24px 0}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.caixa{animation:none}}
-h2{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.025em;margin:20px 0 28px}
-.caixa p{color:#1F2937;font-size:18px;max-width:46ch}
-.caixa .tag{color:var(--blue);font-weight:700}
+footer{text-align:center;font-size:13px;color:#4B5563;padding:20px}
+.azul{color:var(--blue)}
 
-.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:#374151;margin-bottom:12px}
-.voltar{background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:8px 0;min-height:44px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.selos span{background:#EAF1FD;color:var(--blue);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500}
+.selos span::before{content:"✓ ";font-weight:700}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:-.03em;font-weight:700;max-width:17ch}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-bottom:28px}
+.meio p{color:#374151;font-size:17px;max-width:42ch;margin-top:16px}
+.meio h2+p{margin:-16px 0 24px}
+.tempo{font-size:14px;color:#4B5563;margin-top:20px}
+
+.topo{width:100%}
+.topo b{display:block;text-align:right;font-size:13px;color:var(--blue);margin-bottom:6px}
+.barra{height:8px;background:#E5E7EB;border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s var(--ease)}
+.voltar{display:block;background:none;border:0;cursor:pointer;font:inherit;font-size:14px;color:#374151;min-height:44px}
 .voltar:hover{color:var(--blue)}
-.barra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:36px}
-.barra i{height:4px;background:var(--line);border-radius:2px}
-.barra i.on{background:var(--blue)}
 
-.op{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:10px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.op i{flex:none;width:32px;height:32px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
-.op:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.op:hover i{background:var(--blue);color:#fff}
+.op{display:block;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:60px;padding:14px 18px;margin-top:12px;font:inherit;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s var(--ease)}
+.op:hover{border-color:var(--blue);transform:translateY(-2px)}
+.op.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:#fff;border:0;border-radius:6px;min-height:64px;padding:0 36px;font:inherit;font-size:18px;cursor:pointer;margin-top:36px;transition:background .3s}
-.btn:hover{background:var(--blue)}
-.nota{display:block;font-size:14px;color:#4B5563;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border:0;border-radius:12px;min-height:64px;padding:0 44px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;margin-top:32px;box-shadow:0 14px 30px -14px rgba(11,92,224,.7);transition:background .3s}
+.btn:hover{background:var(--ink)}
 
-.selo{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;margin-bottom:28px}
+.selo{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;margin-bottom:24px}
 .selo.cinza{background:var(--ink)}
-.selo svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.selo svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+iframe{display:block;width:100%;min-height:420px;border:0}
 
-iframe{display:block;width:100%;min-height:440px;border:0}
-
-#painel{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#E5E7EB;font:12px/1.6 ui-monospace,Consolas,monospace;padding:10px 16px;max-height:28vh;overflow:auto;display:none;border-top:3px solid var(--blue)}
+#painel{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#E5E7EB;font:12px/1.6 ui-monospace,Consolas,monospace;text-align:left;padding:10px 16px;max-height:28vh;overflow:auto;display:none;border-top:3px solid var(--blue)}
 #painel b{color:var(--blue-lt)} #painel .ok{color:#6ee7a8} #painel .no{color:#ff9b9b}
 body.demo{padding-bottom:28vh}
-
-@media (max-width:900px){
-  .tela{display:block;min-height:0}
-  .marca{position:static;height:auto;padding:28px 24px 32px;gap:28px}
-  .fatos b{font-size:26px}
-  .fatos span{font-size:12px}
-  main{display:block;padding:32px 24px 56px}
-  .caixa{margin:0 auto}
-  /* depois de começar, o topo encolhe para a pergunta aparecer sem rolar */
-  body.andando .marca{padding:18px 24px}
-  body.andando .marca>div{display:none}
-}
 </style>
 </head>
 <body>
-<div class="tela">
-  <aside class="marca">
-    <img src="logo-zayvon.png" alt="Zayvon">
-    <div>
-      <span class="tag">Diagnóstico de Demanda B2B</span>
-      <h1>Sua empresa tem uma máquina de demanda <span class="azul">ou depende de indicação?</span></h1>
-    </div>
-    <div class="fatos">
-      <div><b>5</b><span>perguntas rápidas</span></div>
-      <div><b>1 min</b><span>para responder</span></div>
-      <div><b>R$ 0</b><span>diagnóstico gratuito</span></div>
-    </div>
-  </aside>
-  <main id="app" aria-live="polite"></main>
-</div>
+<header><img src="logo-zayvon.png" alt="Zayvon"></header>
+<main id="app" aria-live="polite"></main>
+<footer>© 2026 Zayvon</footer>
 <div id="painel"></div>
 
 <script>
@@ -140,25 +114,23 @@ function log(msg, cls=""){
   painel.scrollTop = painel.scrollHeight;
 }
 
-function mostrar(html){
-  document.body.classList.toggle("andando", passo >= 0);
-  app.innerHTML = `<div class="caixa">${html}</div>`;
+function mostrar(html, comTopo){
+  app.innerHTML = `<div class="caixa">${comTopo ? topo() : ""}<div class="meio">${html}</div></div>`;
   scrollTo(0, 0);
 }
 
 function topo(){
-  const total = PERGUNTAS.length + 1;
-  const rotulo = passo < PERGUNTAS.length ? `Pergunta ${passo+1} de ${PERGUNTAS.length}` : "Último passo";
-  const barras = Array.from({length:total}, (_, i) => `<i class="${i <= passo ? "on" : ""}"></i>`).join("");
-  return `<div class="topo"><button class="voltar" onclick="voltar()">← Voltar</button><span>${rotulo}</span></div><div class="barra">${barras}</div>`;
+  const pct = Math.round((passo + 1) / (PERGUNTAS.length + 1) * 100);
+  return `<div class="topo"><b>${pct}%</b><div class="barra"><i style="width:${pct}%"></i></div><button class="voltar" onclick="voltar()">← Voltar</button></div>`;
 }
 
 function inicio(){
   passo = -1;
-  mostrar(`<span class="tag">Antes de começar</span>
-    <h2>Descubra se faz sentido a gente conversar.</h2>
-    <p>Responda sobre você e sua empresa. Se o seu momento combinar com o nosso trabalho, você deixa o contato e a gente chama.</p>
-    <button class="btn" onclick="avancar()">Começar agora →</button>`);
+  mostrar(`<div class="selos"><span>Diagnóstico gratuito</span><span>Para empresas B2B</span><span>Rápido e prático</span></div>
+    <h1>Sua empresa tem uma <span class="azul">máquina de demanda</span> ou depende de indicação?</h1>
+    <p>Responda 5 perguntas rápidas e veja se faz sentido a gente conversar.</p>
+    <span class="tempo">⏱ Leva menos de 1 minuto</span>
+    <button class="btn" onclick="avancar()">Começar agora</button>`);
   log("<b>página vista</b> → (simulado) PageView para Meta e Google");
 }
 function avancar(){ passo++; tela(); }
@@ -168,8 +140,16 @@ function tela(){
   if (bloqueado()) return descartado();
   if (passo >= PERGUNTAS.length) return cadastro();
   const q = PERGUNTAS[passo];
-  mostrar(topo() + `<h2>${q.t}</h2>` + q.o.map((o, i) =>
-    `<button class="op" onclick="escolher(${i})"><i>${"ABCDE"[i]}</i>${o[0]}</button>`).join(""));
+  mostrar(`<h2>${q.t}</h2>` + q.o.map((o, i) =>
+    `<button class="op" onclick="selecionar(this,${i})">${o[0]}</button>`).join(""), true);
+}
+// acende o botão escolhido e só então passa para a próxima
+let travado = false;
+function selecionar(botao, i){
+  if (travado) return;
+  travado = true;
+  botao.classList.add("sel");
+  setTimeout(() => { travado = false; escolher(i); }, 280);
 }
 function escolher(i){
   const q = PERGUNTAS[passo], o = q.o[i];
@@ -185,15 +165,13 @@ function escolher(i){
 function descartado(){
   passo = PERGUNTAS.length;
   mostrar(`<div class="selo cinza"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-    <span class="tag">Diagnóstico encerrado</span>
     <h2>Ainda não é o momento.</h2>
     <p>Pelas suas respostas, o nosso trabalho não é o melhor caminho para você agora. Obrigado pelo seu tempo.</p>`);
 }
 
 function cadastro(){
-  mostrar(topo() + `<span class="tag">Seu perfil combina</span>
-    <h2>Deixe seu contato e a gente chama você.</h2>
-    <iframe id="form-${FORM_ID}" title="Formulário de cadastro"></iframe>`);
+  mostrar(`<h2>Seu perfil combina!</h2><p>Deixe seu contato e a gente chama você.</p>
+    <iframe id="form-${FORM_ID}" title="Formulário de cadastro"></iframe>`, true);
   // repassa os parâmetros do anúncio (utm, gclid, fbclid) para o formulário do CRM
   const q = location.search.replace(/^\?/, "");
   document.getElementById("form-" + FORM_ID).src = `${FORM_HOST}/api/v1/email-mkt/f/${FORM_ID}?embed=1${q ? "&" + q : ""}`;
@@ -203,7 +181,6 @@ function cadastro(){
 function obrigado(){
   passo = PERGUNTAS.length + 1;
   mostrar(`<div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <span class="tag">Cadastro recebido</span>
     <h2>Obrigado! Em breve a gente entra em contato.</h2>
     <p>Fique de olho no seu WhatsApp.</p>`);
 }
