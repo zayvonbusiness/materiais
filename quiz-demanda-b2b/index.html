@@ -57,16 +57,12 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.02em;font-wei
 .selo svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 iframe{display:block;width:100%;min-height:420px;border:0}
 
-#painel{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#E5E7EB;font:12px/1.6 ui-monospace,Consolas,monospace;text-align:left;padding:10px 16px;max-height:28vh;overflow:auto;display:none;border-top:3px solid var(--blue)}
-#painel b{color:var(--blue-lt)} #painel .ok{color:#6ee7a8} #painel .no{color:#ff9b9b}
-body.demo{padding-bottom:28vh}
 </style>
 </head>
 <body>
 <header><img src="logo-zayvon.png" alt="Zayvon"></header>
 <main id="app" aria-live="polite"></main>
 <footer>© 2026 Zayvon</footer>
-<div id="painel"></div>
 
 <script>
 const FORM_ID = "7b325038ebdeb58b21";                 // formulário do CRM (Yollo, E-mail Marketing)
@@ -87,10 +83,8 @@ const PERGUNTAS = [
     ["Neste mês"],["Em até 3 meses"],["Só estou pesquisando",true]]}
 ];
 
-const app = document.getElementById("app"), painel = document.getElementById("painel");
+const app = document.getElementById("app");
 const params = new URLSearchParams(location.search);
-const DEMO = params.has("demo");
-if (DEMO) { painel.style.display = "block"; document.body.classList.add("demo"); }
 let passo = -1;
 
 // localStorage pode estar indisponível (modo restrito); o cookie é a segunda trava.
@@ -105,13 +99,6 @@ function bloquear(){
 function liberar(){   // só para gravação e testes: abrir o link com ?liberar=1
   try { localStorage.removeItem(BLOQUEIO); } catch (e) {}
   document.cookie = BLOQUEIO + "=; max-age=0; path=/";
-}
-
-function log(msg, cls=""){
-  if (!DEMO) return;
-  const h = new Date().toLocaleTimeString("pt-BR");
-  painel.insertAdjacentHTML("beforeend", `<div class="${cls}">[${h}] ${msg}</div>`);
-  painel.scrollTop = painel.scrollHeight;
 }
 
 function mostrar(html, comTopo){
@@ -131,7 +118,6 @@ function inicio(){
     <p>Responda 5 perguntas rápidas e veja se faz sentido a gente conversar.</p>
     <span class="tempo">⏱ Leva menos de 1 minuto</span>
     <button class="btn" onclick="avancar()">Começar agora</button>`);
-  log("<b>página vista</b> → (simulado) PageView para Meta e Google");
 }
 function avancar(){ passo++; tela(); }
 function voltar(){ if (passo <= 0) return inicio(); passo--; tela(); }
@@ -153,10 +139,8 @@ function selecionar(botao, i){
 }
 function escolher(i){
   const q = PERGUNTAS[passo], o = q.o[i];
-  log(`resposta: <b>${q.k}</b> = ${o[0]}${o[1] ? ' <span class="no">(fora do perfil)</span>' : ""}`);
   if (o[1]) {
     bloquear();
-    log('<span class="no">lead desqualificado → nada enviado ao CRM, ao Meta nem ao Google</span>');
     return descartado();
   }
   avancar();
@@ -175,7 +159,6 @@ function cadastro(){
   // repassa os parâmetros do anúncio (utm, gclid, fbclid) para o formulário do CRM
   const q = location.search.replace(/^\?/, "");
   document.getElementById("form-" + FORM_ID).src = `${FORM_HOST}/api/v1/email-mkt/f/${FORM_ID}?embed=1${q ? "&" + q : ""}`;
-  log("lead qualificado → formulário do CRM carregado");
 }
 
 function obrigado(){
@@ -191,7 +174,6 @@ addEventListener("message", function(e){
   if (e.origin !== FORM_HOST || d.type !== "form_submitted" || d.form !== FORM_ID) return;
   if (d.fb && window.fbq) fbq("track", d.fb);
   if (d.gtag && window.gtag) gtag("event", "conversion", {send_to:d.gtag});
-  log("<b>formulário enviado</b>", "ok");
   obrigado();
 });
 
