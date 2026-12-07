@@ -198,13 +198,34 @@
   .svc li.medida p { color:#E5E7EB; }
   @media screen and (max-width:900px) { .svc { grid-template-columns:1fr 1fr; } }
   @media screen and (max-width:600px) { .svc { grid-template-columns:1fr; } }
+  .hero { position:relative; z-index:0; }
+  .hero::before { content:""; position:absolute; z-index:-1; top:0; height:560px; left:50%; width:100vw; transform:translateX(-50%); background:radial-gradient(ellipse 36% 62% at 50% 62%, #fff 45%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0) 70%, #fff), url(textura.svg); }
+  .pacote { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:56px; text-align:left; }
+  .pacote + .pacote { margin-top:72px; padding-top:72px; border-top:1px solid #2A2A2D; }
+  .oq, .per, .crm { background:#232325; border-radius:24px; color:#fff; break-inside:avoid; }
+  .oq { padding:40px; }
+  .oq h3 { font-size:clamp(32px, 4vw, 48px); color:var(--blue-lt); letter-spacing:-.03em; line-height:1.1; }
+  .oq > p { color:#B9BDC7; margin:24px 0; padding-bottom:24px; border-bottom:1px solid #45454A; max-width:36ch; }
+  .oq ul { list-style:none; }
+  .oq li { display:flex; gap:14px; align-items:center; padding:11px 0; font-size:16px; }
+  .oq svg, .crm svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .vals { display:flex; flex-direction:column; gap:16px; }
+  .per { flex:1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 40px; }
+  .per span { font-size:clamp(24px, 3vw, 36px); color:#D6D8DD; }
+  .per b, .crm b { font-size:clamp(28px, 3.2vw, 40px); font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+  .per small, .crm small { font-size:15px; font-weight:400; letter-spacing:0; }
+  .crm { padding:32px 40px; }
+  .crm h4 { display:flex; gap:10px; align-items:center; font-size:22px; color:var(--blue-lt); }
+  .crm p { color:#B9BDC7; margin:12px 0 16px; font-size:16px; }
+  @media screen and (max-width:900px) { .pacote { grid-template-columns:1fr; } .per { padding:22px 24px; } .oq, .crm { padding:28px 24px; } }
+  @media print { .nav { display:flex !important; position:absolute !important; } }
 </style>
 </head>
 <body>
 
 <header class="nav">
   <img src="logo-zayvon.png" alt="Zayvon">
-  <nav class="nav-links"><a href="#zayvon">Zayvon</a><a href="#entrega">Entrega</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
+  <nav class="nav-links"><a href="#zayvon">Zayvon</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
   <a class="pill wa" href="#">Aprovar proposta</a>
 </header>
 
@@ -215,7 +236,7 @@
     <h1><span id="first">Erick</span>, mais gente chamando<br> o seu estúdio <span class="blue">para tatuar.</span></h1>
     <p>Anúncios para gerar mais contatos e você fechar mais trabalhos. Estratégia, textos e acompanhamento pela Zayvon.</p>
     <div class="facts">
-      <div><b>R$ 800/mês</b><span>a partir de, no plano semestral de uma rede</span></div>
+      <div><b>Mais contatos</b><span>no WhatsApp do seu estúdio</span></div>
       <div><b>Campanhas ilimitadas</b><span>nos dois planos</span></div>
       <div><b>Reunião mensal</b><span>com relatório de desempenho</span></div>
     </div>
@@ -238,57 +259,21 @@
     </ul>
   </div></section>
 
-  <section id="entrega" class="band so"><div class="wrap">
+  <section id="investimento" class="band so"><div class="wrap">
     <div class="center">
-      <span class="tag">O que você recebe</span>
-      <h2>Mais contatos <span class="blue">para a sua agenda.</span></h2>
-      <p>Você cuida da arte. A Zayvon cuida de levar até o seu WhatsApp quem quer tatuar.</p>
+      <span class="tag">Gestão de tráfego pago</span>
+      <h2>Escolha o <span class="blue">seu plano.</span></h2>
+      <p>Uma rede social ou todas. A verba dos anúncios é paga à parte, direto às plataformas.</p>
     </div>
-    <div class="tiles">
-      <article class="tile">
-        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></div>
-        <div class="two">
-          <div>
-            <h3>Gestão de tráfego pago</h3>
-            <p>Anúncios do seu estúdio para pessoas da sua região, para fortalecer a presença nas redes e aumentar as vendas.</p>
-          </div>
-          <ul class="checks">
-            <li>Criação de campanhas ilimitadas</li>
-            <li>Textos para os criativos em vídeo e imagem</li>
-            <li>Estratégia de campanhas (arquitetura do tráfego)</li>
-            <li>Configuração técnica das contas</li>
-            <li>Configuração de mensuração e rastreamento</li>
-            <li>Relatórios de desempenho mensais</li>
-            <li>Reunião mensal de alinhamento estratégico</li>
-          </ul>
-        </div>
-      </article>
+    <div class="pacote" id="uma">
+      <div class="oq"><h3>1 Rede Social</h3><p>Ideal para profissionais e empresas locais que querem fortalecer presença no Instagram e aumentar as suas vendas.</p><ul><li><svg viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5l-9 5zM19 9a4 4 0 0 1 0 6"/></svg><span>Criação de campanhas ilimitadas</span></li><li><svg viewBox="0 0 24 24"><path d="M7 7h4v5a4 4 0 0 1-4 4M15 7h4v5a4 4 0 0 1-4 4"/></svg><span>Textos (copy) para criativos em vídeos e imagens</span></li><li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 17v-3M12.5 17v-6M16 17v-4"/></svg><span>Relatórios de desempenho mensais</span></li><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15l2.5-6 2.5 6M7.8 13h3.4M15 9v6h1a3 3 0 0 0 0-6z"/></svg><span>Estratégia de campanhas (arquitetura do tráfego)</span></li><li><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7M16 21l5-5-2-2-5 5v2z"/></svg><span>Configuração técnica das contas</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg><span>Setup de mensuração e rastreamento</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5.5" cy="16" r="2.5"/><circle cx="18.5" cy="16" r="2.5"/><path d="M8.5 21a3.5 3.5 0 0 1 7 0"/></svg><span>Reunião mensal de alinhamento estratégico</span></li></ul></div>
+      <div class="vals"><div class="per"><span>Mensal</span><b>R$ 997<small>/mês</small></b></div><div class="per"><span>Trimestral</span><b>R$ 850<small>/mês</small></b></div><div class="per"><span>Semestral</span><b>R$ 800<small>/mês</small></b></div><div class="crm"><h4><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6"/></svg>CRM + I.A (opcional)</h4><p>Automação de atendimento e qualificação de leads diretamente no WhatsApp, com inteligência artificial integrada.</p><b>+ R$ 400<small> /mês</small></b></div></div>
+    </div>
+    <div class="pacote" id="todas">
+      <div class="oq"><h3>Todas Redes Sociais</h3><p>Ideal para profissionais e empresas locais que querem fortalecer presença no Instagram e aumentar as suas vendas.</p><ul><li><svg viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5l-9 5zM19 9a4 4 0 0 1 0 6"/></svg><span>Criação de campanhas ilimitadas</span></li><li><svg viewBox="0 0 24 24"><path d="M7 7h4v5a4 4 0 0 1-4 4M15 7h4v5a4 4 0 0 1-4 4"/></svg><span>Textos (copy) para criativos em vídeos e imagens</span></li><li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 17v-3M12.5 17v-6M16 17v-4"/></svg><span>Relatórios de desempenho mensais</span></li><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15l2.5-6 2.5 6M7.8 13h3.4M15 9v6h1a3 3 0 0 0 0-6z"/></svg><span>Estratégia de campanhas (arquitetura do tráfego)</span></li><li><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7M16 21l5-5-2-2-5 5v2z"/></svg><span>Configuração técnica das contas</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M21 12h-5"/></svg><span>Setup de mensuração e rastreamento</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5.5" cy="16" r="2.5"/><circle cx="18.5" cy="16" r="2.5"/><path d="M8.5 21a3.5 3.5 0 0 1 7 0"/></svg><span>Reunião mensal de alinhamento estratégico</span></li></ul></div>
+      <div class="vals"><div class="per"><span>Mensal</span><b>R$ 1.297<small>/mês</small></b></div><div class="per"><span>Trimestral</span><b>R$ 997<small>/mês</small></b></div><div class="per"><span>Semestral</span><b>R$ 900<small>/mês</small></b></div><div class="crm"><h4><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6"/></svg>CRM + I.A (opcional)</h4><p>Automação de atendimento e qualificação de leads diretamente no WhatsApp, com inteligência artificial integrada.</p><b>+ R$ 400<small> /mês</small></b></div></div>
     </div>
   </div></section>
-
-  <section id="investimento" class="wrap">
-    <div class="center">
-      <span class="tag">Investimento</span>
-      <h2>Escolha o <span class="blue">seu plano.</span></h2>
-      <p>Quanto maior o período, menor a mensalidade. A verba dos anúncios é paga à parte, direto às plataformas.</p>
-    </div>
-    <div class="price">
-      <div class="plan">
-        <h3>1 rede social</h3>
-        <p>Você escolhe uma rede e concentra os anúncios nela.</p>
-        <ul class="rows"><li><span>Mensal</span><b>R$ 997<small>/mês</small></b></li><li><span>Trimestral</span><b>R$ 850<small>/mês</small></b></li><li><span>Semestral</span><b>R$ 800<small>/mês</small></b></li></ul>
-      </div>
-      <div class="plan dark">
-        <h3>Todas as redes sociais</h3>
-        <p>Instagram, Facebook, TikTok, YouTube e Google.</p>
-        <ul class="rows"><li><span>Mensal</span><b>R$ 1.297<small>/mês</small></b></li><li><span>Trimestral</span><b>R$ 997<small>/mês</small></b></li><li><span>Semestral</span><b>R$ 900<small>/mês</small></b></li></ul>
-      </div>
-    </div>
-    <div class="extra">
-      <div class="n">+ R$ 400<sub>/mês · CRM + I.A (opcional)</sub></div>
-      <p>Automação de atendimento e qualificação de contatos direto no WhatsApp, com inteligência artificial integrada.</p>
-    </div>
-  </section>
 
   <section class="wrap">
     <div class="center">
