@@ -184,13 +184,27 @@
   .rows b { font-size:clamp(32px, 3.6vw, 46px); font-weight:500; letter-spacing:-.03em; white-space:nowrap; line-height:1; }
   .rows small { font-size:15px; font-weight:400; letter-spacing:0; }
   @media screen and (max-width:600px) { .plan { padding:32px 24px; } .rows span { font-size:18px; } }
+  .apres { text-align:center; }
+  .band.so { margin-top:0; border-top:1px solid #2A2A2D; }
+  .apres .wrap { max-width:1232px; }
+  .logo-g { height:44px; display:block; margin:0 auto 32px; filter:brightness(0) invert(1); }
+  .svc { list-style:none; display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin-top:56px; text-align:left; }
+  .svc li { position:relative; overflow:hidden; background:#fff; color:var(--ink); border-radius:12px; padding:88px 18px 24px; break-inside:avoid; }
+  .svc i { position:absolute; top:-6px; right:8px; font-style:normal; font-size:76px; font-weight:500; letter-spacing:-.05em; line-height:1; color:#EEF1F6; }
+  .svc h3 { position:relative; font-size:21px; font-weight:500; line-height:1.15; letter-spacing:-.02em; color:var(--blue); margin-bottom:10px; }
+  .svc p { position:relative; font-size:14px; line-height:1.45; color:#4B5563; }
+  .svc li.medida { background:#232325; color:#fff; padding-top:32px; }
+  .svc li.medida h3 { color:#fff; }
+  .svc li.medida p { color:#E5E7EB; }
+  @media screen and (max-width:900px) { .svc { grid-template-columns:1fr 1fr; } }
+  @media screen and (max-width:600px) { .svc { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
 <header class="nav">
   <img src="logo-zayvon.png" alt="Zayvon">
-  <nav class="nav-links"><a href="#entrega">Entrega</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
+  <nav class="nav-links"><a href="#zayvon">Zayvon</a><a href="#entrega">Entrega</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
   <a class="pill wa" href="#">Aprovar proposta</a>
 </header>
 
@@ -207,7 +221,24 @@
     </div>
   </div>
 
-  <section id="entrega" class="band"><div class="wrap">
+  <section id="zayvon" class="band apres"><div class="wrap">
+    <img class="logo-g" src="logo-zayvon.png" alt="Zayvon">
+    <h2>Tudo o que a <span class="blue">gente entrega.</span></h2>
+    <ul class="svc">
+      <li><i aria-hidden="true">01</i><h3>Web Design</h3><p>Criamos páginas com design exclusivo, estrutura estratégica e experiência fluida para elevar sua marca e maximizar conversões.</p></li>
+      <li><i aria-hidden="true">02</i><h3>Gestão de Tráfego</h3><p>Planejamento, execução e otimização de campanhas de alta performance para ampliar alcance, fortalecer presença digital e acelerar resultados.</p></li>
+      <li><i aria-hidden="true">03</i><h3>Design Estratégico</h3><p>Design estratégico para elevar sua marca, fortalecer identidade e criar percepções que impulsionam vendas.</p></li>
+      <li><i aria-hidden="true">04</i><h3>Social Media</h3><p>Conteúdo estratégico para ampliar autoridade, engajar com propósito e gerar oportunidades reais.</p></li>
+      <li><i aria-hidden="true">05</i><h3>Infoprodução</h3><p>Arquitetamos todo o seu infoproduto, incluindo páginas, funis, área de membros e criativos profissionais que elevam sua marca e impulsionam resultados.</p></li>
+      <li><i aria-hidden="true">06</i><h3>Edição de Vídeo</h3><p>Edição profissional para Reels e criativos de anúncios, com cortes dinâmicos e storytelling que impulsionam atenção e resultados.</p></li>
+      <li><i aria-hidden="true">07</i><h3>Automação &amp; CRM</h3><p>Gestão de fluxos automatizados, nutrição, atendimento e follow-up com I.A para aumentar conversão e eficiência.</p></li>
+      <li><i aria-hidden="true">08</i><h3>Branding &amp; Identidade Visual</h3><p>Construção de identidades sólidas, consistentes e memoráveis para transmitir valor e posicionamento no digital.</p></li>
+      <li><i aria-hidden="true">09</i><h3>Copywriting Persuasivo</h3><p>Copy estratégica para páginas, anúncios, vídeos, funis e campanhas orientadas à conversão.</p></li>
+      <li class="medida"><h3>Solicite um projeto sob medida</h3><p>Analisamos seu negócio em profundidade e criamos entregas personalizadas para acelerar seus resultados.</p></li>
+    </ul>
+  </div></section>
+
+  <section id="entrega" class="band so"><div class="wrap">
     <div class="center">
       <span class="tag">O que você recebe</span>
       <h2>Mais contatos <span class="blue">para a sua agenda.</span></h2>
