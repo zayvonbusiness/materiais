@@ -199,7 +199,7 @@
   @media screen and (max-width:900px) { .svc { grid-template-columns:1fr 1fr; } }
   @media screen and (max-width:600px) { .svc { grid-template-columns:1fr; } }
   .hero { position:relative; z-index:0; }
-  .hero::before { content:""; position:absolute; z-index:-1; top:0; height:560px; left:50%; width:100vw; transform:translateX(-50%); background:radial-gradient(ellipse 36% 62% at 50% 62%, #fff 45%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0) 70%, #fff), url(textura.svg); }
+  .hero::before { content:""; position:absolute; z-index:-1; top:0; height:520px; left:50%; width:100vw; transform:translateX(-50%); background:linear-gradient(#E6EFFD, #fff); }
   .pacote { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:56px; text-align:left; }
   .pacote + .pacote { margin-top:72px; padding-top:72px; border-top:1px solid #2A2A2D; }
   .oq, .per, .crm { background:#232325; border-radius:24px; color:#fff; break-inside:avoid; }
@@ -219,6 +219,12 @@
   .crm p { color:#B9BDC7; margin:12px 0 16px; font-size:16px; }
   @media screen and (max-width:900px) { .pacote { grid-template-columns:1fr; } .per { padding:22px 24px; } .oq, .crm { padding:28px 24px; } }
   @media print { .nav { display:flex !important; position:absolute !important; } }
+  .facts.ben div + div { border-left:1px solid var(--line); }
+  .facts.ben div { padding-bottom:24px; }
+  .facts.ben div:nth-child(4) { padding-left:0; border-left:0; }
+  .facts.ben div:nth-child(n+4) { border-top:1px solid var(--line); }
+  .facts.ben b { font-size:clamp(24px, 2.6vw, 32px); color:var(--blue); }
+  @media screen and (max-width:600px) { .facts.ben div, .facts.ben div + div { border-left:0; padding-left:0; } .facts.ben div + div { border-top:1px solid var(--line); } }
 </style>
 </head>
 <body>
@@ -235,10 +241,13 @@
     <span class="tag">Proposta · Tráfego pago para estúdio de tatuagem</span>
     <h1><span id="first">Erick</span>, mais gente chamando<br> o seu estúdio <span class="blue">para tatuar.</span></h1>
     <p>Anúncios para gerar mais contatos e você fechar mais trabalhos. Estratégia, textos e acompanhamento pela Zayvon.</p>
-    <div class="facts">
-      <div><b>Mais contatos</b><span>no WhatsApp do seu estúdio</span></div>
-      <div><b>Campanhas ilimitadas</b><span>nos dois planos</span></div>
-      <div><b>Reunião mensal</b><span>com relatório de desempenho</span></div>
+    <div class="facts ben">
+      <div><b>Mais orçamentos</b><span>gente interessada em tatuar chamando o estúdio</span></div>
+      <div><b>Público certo</b><span>anúncios para maiores de 18 na sua região</span></div>
+      <div><b>Mais da sua arte</b><span>os seus trabalhos vistos por quem ainda não te conhece</span></div>
+      <div><b>Sem limite</b><span>campanhas ilimitadas para testar o que funciona</span></div>
+      <div><b>Tudo medido</b><span>você sabe de onde vieram os contatos</span></div>
+      <div><b>Acompanhamento</b><span>relatório e reunião estratégica todo mês</span></div>
     </div>
   </div>
 
