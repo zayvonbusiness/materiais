@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta Erick · Zayvon</title>
+<link rel="icon" href="icon-zayvon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:"GT Planar"; src:url("gt-planar-regular.otf") format("opentype"); unicode-range:U+0000-007F; font-display:swap; }
+  :root { --ink:#0A0A0A; --blue:#0B5CE0; --blue-lt:#5AA0FF; --line:#D5DAE1; --soft:#F4F5F7; --ease:cubic-bezier(.2,.7,.1,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#fff; color:var(--ink); font-family:"Instrument Sans", Arial, sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .tag { display:block; font-family:"GT Planar", "Instrument Sans", sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#374151; }
+  a, button { -webkit-tap-highlight-color:transparent; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  h1, h2, h3, h4 { font-family:"Instrument Sans", Arial, sans-serif; font-weight:400; }
+  h1 { font-size:clamp(38px, 5vw, 64px); line-height:1.02; letter-spacing:-.035em; }
+  h2 { font-size:clamp(34px, 4.6vw, 60px); line-height:1.1; letter-spacing:-.023em; }
+  .blue { color:var(--blue); }
+
+  .nav { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; width:min(820px, calc(100% - 32px)); background:#fff; border:1px solid var(--line); border-radius:6px; display:flex; justify-content:space-between; align-items:center; padding:10px 10px 10px 22px; }
+  .nav img { height:16px; display:block; }
+  .nav-links { display:flex; gap:32px; font-size:14px; font-family:"GT Planar", "Instrument Sans", sans-serif; }
+  .nav-links a { color:var(--ink); text-decoration:none; padding:12px 0; transition:color .2s; }
+  .nav-links a:hover { color:var(--blue); }
+  .pill { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:#fff; text-decoration:none; border-radius:4px; padding:0 20px; min-height:44px; font-size:14px; transition:background .3s; }
+  .pill:hover { background:var(--blue); }
+  .pill.big { padding:0 32px; min-height:64px; font-size:17px; }
+  .pill svg { width:20px; height:20px; flex:none; }
+
+  .hero { padding-top:176px; text-align:center; }
+  .hero h1 { margin:24px 0 32px; }
+  .hero p { font-size:clamp(18px, 1.8vw, 20px); max-width:50ch; margin:0 auto; color:#1F2937; }
+  .facts { display:grid; grid-template-columns:repeat(3, 1fr); margin-top:96px; border-top:2px solid var(--ink); text-align:left; }
+  .facts div { padding:24px 24px 0 0; display:flex; flex-direction:column; gap:8px; }
+  .facts div + div { padding-left:24px; border-left:1px solid var(--line); }
+  .facts b { display:block; font-size:clamp(32px, 3.8vw, 48px); font-weight:500; letter-spacing:-.02em; line-height:1.1; }
+  .facts span { font-size:15px; color:#1F2937; }
+
+  section.wrap { padding-top:128px; }
+  .center { display:grid; grid-template-columns:1.4fr 1fr; gap:24px 64px; align-items:end; }
+  .center .tag { grid-column:1 / -1; }
+  .center h2 { max-width:16ch; }
+  .center > p { max-width:40ch; color:#1F2937; font-size:18px; padding-bottom:8px; }
+
+  /* faixas pretas: fundo preto, cartões brancos */
+  .band { background:var(--ink); color:#fff; margin-top:128px; padding:128px 0; }
+  .band .tag { color:#C7CEDA; }
+  .band .blue { color:var(--blue-lt); }
+  .band .center > p { color:#E5E7EB; }
+
+  .tiles { display:grid; grid-template-columns:1fr; gap:12px; margin-top:64px; }
+  .tile { position:relative; background:#fff; color:var(--ink); padding:40px; display:flex; flex-direction:column; gap:32px; border-radius:8px; }
+  .tile .top { display:flex; align-items:flex-start; min-height:44px; }
+  .ic { width:44px; height:44px; padding:10px; border-radius:8px; background:var(--blue); color:#fff; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .chip { position:absolute; top:40px; right:40px; background:var(--blue); color:#fff; font-size:16px; font-weight:700; padding:10px 16px; border-radius:6px; white-space:nowrap; }
+  .tile h3 { font-size:clamp(26px, 2.6vw, 34px); letter-spacing:-.025em; line-height:1.15; margin-bottom:12px; }
+  .tile p { color:#1F2937; max-width:44ch; line-height:1.6; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; align-items:start; }
+  .checks { list-style:none; display:flex; flex-direction:column; margin-top:52px; }
+  .checks li { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.4; }
+  .checks li.sub { font-weight:700; color:var(--blue); padding-top:24px; border-top:0; }
+  .checks li.sub:first-child { padding-top:0; }
+  .checks li.sub::before { display:none; }
+  .checks li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex:none; margin-top:7px; }
+
+  /* funil em azul */
+  .tile.blue-tile { background:var(--blue); color:#fff; }
+  .tile.blue-tile .ic { background:#fff; color:var(--blue); }
+  .tile.blue-tile p { color:#fff; }
+  .flow { list-style:none; display:flex; flex-direction:column; }
+  .flow li { display:flex; gap:20px; padding:18px 0; border-top:1px solid rgba(255,255,255,.45); }
+  .flow li:first-child { border-top:0; }
+  .flow span { font-size:13px; color:#fff; padding-top:4px; min-width:24px; font-family:"GT Planar", "Instrument Sans", sans-serif; font-weight:700; }
+  .flow b { display:block; font-weight:500; font-size:20px; color:#fff; }
+  .flow small { display:block; font-size:15px; color:#fff; margin-top:2px; }
+
+  /* equipe */
+  .team { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:64px; max-width:760px; margin-left:auto; margin-right:auto; }
+  .person { background:#111; border-radius:12px; overflow:hidden; }
+  .person img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+  .person div { padding:20px 20px 24px; }
+  .person small { display:block; color:var(--blue-lt); font-size:15px; font-weight:500; }
+  .person b { display:block; font-weight:500; font-size:22px; letter-spacing:.02em; text-transform:uppercase; color:#fff; margin-top:4px; }
+
+  /* investimento */
+  .price { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:64px; }
+  .p { border-radius:8px; padding:40px; display:flex; flex-direction:column; color:#fff; }
+  .p.main { background:var(--blue); }
+  .p.dark { background:var(--ink); }
+  .p small { font-size:16px; font-weight:500; color:#fff; }
+  .val { font-size:clamp(64px, 9vw, 112px); font-weight:500; letter-spacing:-.045em; line-height:1; margin:24px 0; color:#fff; }
+  .val sup { font-size:.3em; letter-spacing:0; vertical-align:top; position:relative; top:.3em; margin-right:.15em; }
+  .val sub { font-size:.2em; letter-spacing:0; vertical-align:baseline; }
+  .lines { list-style:none; margin-top:auto; }
+  .lines li { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid rgba(255,255,255,.5); font-size:17px; }
+  .lines li b { font-weight:700; white-space:nowrap; }
+  .extra { margin-top:12px; background:var(--blue); color:#fff; border-radius:8px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .extra .n { font-size:clamp(36px, 4.4vw, 56px); font-weight:500; letter-spacing:-.03em; line-height:1.1; }
+  .extra .n sub { font-size:.4em; letter-spacing:0; }
+  .extra p { color:#fff; max-width:46ch; font-size:16px; }
+  .terms { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:12px; }
+  .terms span { background:#fff; border:1.5px solid var(--ink); border-radius:8px; padding:20px 24px; font-size:16px; font-weight:500; }
+
+  .steps { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); margin-top:64px; border-top:2px solid var(--ink); }
+  .steps li { padding:24px 24px 0 0; }
+  .steps li + li { padding-left:24px; border-left:1px solid var(--line); }
+  .steps span { font-family:"GT Planar", "Instrument Sans", sans-serif; font-size:13px; font-weight:700; color:var(--blue); }
+  .steps b { display:block; font-weight:500; font-size:22px; letter-spacing:-.01em; margin:8px 0; }
+  .steps p { color:#1F2937; font-size:15px; }
+
+  .faq { margin-top:64px; border-top:2px solid var(--ink); }
+  .faq details { border-bottom:1px solid var(--line); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px 0; font-size:clamp(18px, 1.8vw, 21px); letter-spacing:-.01em; min-height:44px; transition:color .2s; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary:hover { color:var(--blue); }
+  .faq summary i { position:relative; width:14px; height:14px; flex:none; }
+  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:0; top:6.5px; width:14px; height:1.5px; background:currentColor; transition:transform .35s var(--ease); }
+  .faq summary i::after { transform:rotate(90deg); }
+  .faq details[open] summary i::after { transform:rotate(0); }
+  .faq details p { color:#1F2937; max-width:62ch; padding:0 0 24px; line-height:1.6; }
+
+  .end { padding-top:160px; padding-bottom:128px; text-align:center; }
+  .end h2 { margin:0 auto 32px; max-width:700px; }
+  .ctas { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .ghost-btn { background:#fff; color:var(--ink); border:1.5px solid var(--ink); }
+  .ghost-btn:hover { background:#25D366; border-color:#25D366; color:#fff; }
+  .wa-float { position:fixed; right:24px; bottom:24px; z-index:60; display:flex; align-items:center; gap:10px; height:56px; padding:0 18px 0 16px; border-radius:28px; background:#25D366; color:#fff; text-decoration:none; font-size:15px; box-shadow:0 10px 30px -10px rgba(0,0,0,.35); transition:transform .3s var(--ease); }
+  .wa-float svg { width:26px; height:26px; }
+  .wa-float:hover { transform:translateY(-2px); }
+  footer { border-top:1px solid var(--line); padding:28px 0; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#374151; }
+  footer img { height:14px; }
+
+  @media screen and (max-width:900px) {
+    .nav-links { display:none; }
+    .center { grid-template-columns:1fr; }
+    .two { grid-template-columns:1fr; }
+    .checks { margin-top:8px; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .steps li:nth-child(3) { padding-left:0; border-left:0; }
+    .steps li:nth-child(n+3) { margin-top:24px; border-top:1px solid var(--line); }
+  }
+  @media screen and (max-width:600px) {
+    .hero { padding-top:136px; }
+    .hero h1 br { display:none; }
+    .facts, .price, .terms { grid-template-columns:1fr; }
+    .tile, .p { padding:32px 24px; }
+    .tile .top { margin-bottom:8px; }
+    .chip { top:32px; right:24px; font-size:14px; padding:8px 12px; }
+    .extra { padding:28px 24px; }
+    .band { margin-top:96px; padding:96px 0; }
+    .facts div { padding:24px 0; }
+    .facts div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+    section.wrap { padding-top:96px; }
+    .team { gap:12px; }
+    .person div { padding:14px 14px 18px; }
+    .person b { font-size:17px; }
+    .steps { grid-template-columns:1fr; }
+    .steps li, .steps li + li { padding-left:0; border-left:0; }
+    .steps li + li { margin-top:24px; border-top:1px solid var(--line); padding-top:24px; }
+    .wa-float { width:56px; padding:0; justify-content:center; }
+    .wa-float span { display:none; }
+  }
+  @media print {
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .nav, .wa-float { display:none !important; }
+    .tile, .p, .terms, .faq details, .facts, .center, .extra, .person { break-inside:avoid; }
+  }
+  .quem { width:208px; height:208px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 24px; border:4px solid var(--blue); }
+  .plan { border-radius:8px; padding:40px; display:flex; flex-direction:column; border:1.5px solid var(--ink); background:#fff; }
+  .plan.dark { background:var(--ink); color:#fff; }
+  .plan h3 { font-size:clamp(30px, 3.4vw, 44px); font-weight:500; letter-spacing:-.03em; line-height:1.1; margin-bottom:12px; }
+  .plan > p { font-size:16px; margin-bottom:32px; min-height:50px; }
+  .rows { list-style:none; margin-top:auto; }
+  .rows li { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:22px 0; border-top:1px solid var(--line); }
+  .plan.dark .rows li { border-top-color:rgba(255,255,255,.28); }
+  .rows span { font-size:22px; }
+  .rows b { font-size:clamp(32px, 3.6vw, 46px); font-weight:500; letter-spacing:-.03em; white-space:nowrap; line-height:1; }
+  .rows small { font-size:15px; font-weight:400; letter-spacing:0; }
+  @media screen and (max-width:600px) { .plan { padding:32px 24px; } .rows span { font-size:18px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <img src="logo-zayvon.png" alt="Zayvon">
+  <nav class="nav-links"><a href="#entrega">Entrega</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
+  <a class="pill wa" href="#">Aprovar proposta</a>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <img class="quem" src="erick.png" alt="Erick">
+    <span class="tag">Proposta · Tráfego pago para estúdio de tatuagem</span>
+    <h1><span id="first">Erick</span>, mais gente chamando<br> o seu estúdio <span class="blue">para tatuar.</span></h1>
+    <p>Anúncios para gerar mais contatos e você fechar mais trabalhos. Estratégia, textos e acompanhamento pela Zayvon.</p>
+    <div class="facts">
+      <div><b>R$ 800/mês</b><span>a partir de, no plano semestral de uma rede</span></div>
+      <div><b>Campanhas ilimitadas</b><span>nos dois planos</span></div>
+      <div><b>Reunião mensal</b><span>com relatório de desempenho</span></div>
+    </div>
+  </div>
+
+  <section id="entrega" class="band"><div class="wrap">
+    <div class="center">
+      <span class="tag">O que você recebe</span>
+      <h2>Mais contatos <span class="blue">para a sua agenda.</span></h2>
+      <p>Você cuida da arte. A Zayvon cuida de levar até o seu WhatsApp quem quer tatuar.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></div>
+        <div class="two">
+          <div>
+            <h3>Gestão de tráfego pago</h3>
+            <p>Anúncios do seu estúdio para pessoas da sua região, para fortalecer a presença nas redes e aumentar as vendas.</p>
+          </div>
+          <ul class="checks">
+            <li>Criação de campanhas ilimitadas</li>
+            <li>Textos para os criativos em vídeo e imagem</li>
+            <li>Estratégia de campanhas (arquitetura do tráfego)</li>
+            <li>Configuração técnica das contas</li>
+            <li>Configuração de mensuração e rastreamento</li>
+            <li>Relatórios de desempenho mensais</li>
+            <li>Reunião mensal de alinhamento estratégico</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="investimento" class="wrap">
+    <div class="center">
+      <span class="tag">Investimento</span>
+      <h2>Escolha o <span class="blue">seu plano.</span></h2>
+      <p>Quanto maior o período, menor a mensalidade. A verba dos anúncios é paga à parte, direto às plataformas.</p>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <h3>1 rede social</h3>
+        <p>Você escolhe uma rede e concentra os anúncios nela.</p>
+        <ul class="rows"><li><span>Mensal</span><b>R$ 997<small>/mês</small></b></li><li><span>Trimestral</span><b>R$ 850<small>/mês</small></b></li><li><span>Semestral</span><b>R$ 800<small>/mês</small></b></li></ul>
+      </div>
+      <div class="plan dark">
+        <h3>Todas as redes sociais</h3>
+        <p>Instagram, Facebook, TikTok, YouTube e Google.</p>
+        <ul class="rows"><li><span>Mensal</span><b>R$ 1.297<small>/mês</small></b></li><li><span>Trimestral</span><b>R$ 997<small>/mês</small></b></li><li><span>Semestral</span><b>R$ 900<small>/mês</small></b></li></ul>
+      </div>
+    </div>
+    <div class="extra">
+      <div class="n">+ R$ 400<sub>/mês · CRM + I.A (opcional)</sub></div>
+      <p>Automação de atendimento e qualificação de contatos direto no WhatsApp, com inteligência artificial integrada.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="center">
+      <span class="tag">Como começa</span>
+      <h2>Quatro passos, <span class="blue">sem burocracia.</span></h2>
+      
+    </div>
+    <ol class="steps">
+      <li><span>01</span><b>Você escolhe o plano</b><p>E confirma pelo botão ou pelo WhatsApp.</p></li>
+      <li><span>02</span><b>Materiais</b><p>Você envia fotos e vídeos das tatuagens e os acessos das redes.</p></li>
+      <li><span>03</span><b>Configuração</b><p>A Zayvon configura as contas, o rastreamento e a estratégia.</p></li>
+      <li><span>04</span><b>Anúncios no ar</b><p>Campanhas rodando, com relatório e reunião todo mês.</p></li>
+    </ol>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <div class="center">
+      <span class="tag">Quem cuida do seu projeto</span>
+      <h2>A liderança por trás <span class="blue">da Zayvon.</span></h2>
+      <p>Dois sócios acompanhando de perto os anúncios do seu estúdio.</p>
+    </div>
+    <div class="team">
+      <figure class="person"><img src="pedro-lucas.png?v=2" alt="Pedro Lucas"><div><small>Design &amp; Operações</small><b>Pedro Lucas</b></div></figure>
+      <figure class="person"><img src="maiky-miguel.png?v=2" alt="Maiky Miguel"><div><small>Marketing &amp; Expansão</small><b>Maiky Miguel</b></div></figure>
+    </div>
+  </div></section>
+
+  <section id="faq" class="wrap">
+    <div class="center">
+      <span class="tag">Perguntas frequentes</span>
+      <h2>Ficou <span class="blue">alguma dúvida?</span></h2>
+      
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Qual a diferença entre os dois planos?<i aria-hidden="true"></i></summary>
+        <p>No plano de uma rede social, os anúncios ficam em uma rede. No plano de todas as redes, o estúdio aparece em todas. As sete entregas são as mesmas.</p>
+      </details>
+      <details>
+        <summary>Quanto preciso investir em anúncios?<i aria-hidden="true"></i></summary>
+        <p>A verba é definida com você e paga direto às plataformas. Ela não passa pela Zayvon e não está incluída na mensalidade.</p>
+      </details>
+      <details>
+        <summary>Quem grava os vídeos e tira as fotos?<i aria-hidden="true"></i></summary>
+        <p>O estúdio envia as fotos e os vídeos das tatuagens. A Zayvon escreve os textos e coloca os anúncios no ar.</p>
+      </details>
+      <details>
+        <summary>Os anúncios aparecem para menores de idade?<i aria-hidden="true"></i></summary>
+        <p>Não. As campanhas são direcionadas para maiores de 18 anos.</p>
+      </details>
+      <details>
+        <summary>O que é o CRM com I.A?<i aria-hidden="true"></i></summary>
+        <p>É opcional, por mais R$ 400 por mês. Automatiza o atendimento e qualifica os contatos direto no WhatsApp, com inteligência artificial.</p>
+      </details>
+      <details>
+        <summary>Vocês garantem um número de tatuagens fechadas?<i aria-hidden="true"></i></summary>
+        <p>Não prometemos número fixo, porque o fechamento também depende do atendimento, da agenda e do orçamento de cada cliente. O nosso compromisso é gerar contatos, medir cada etapa e ajustar o que for preciso.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="end wrap">
+    <h2>Vamos começar, <span class="blue" id="first2">Erick</span>?</h2>
+    <div class="ctas">
+      <a class="pill big wa" href="#">Aprovar proposta →</a>
+      <a class="pill big ghost-btn wa-chat" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>Conversar no WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<a class="wa-float wa-chat" href="#" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg><span>Fale com a Zayvon</span></a>
+
+<footer><div class="wrap"><img src="logo-zayvon.png" alt="Zayvon"><span>azayvon.com.br</span></div></footer>
+
+<script>
+  // ?para=Nome&wa=55DDDNUMERO personalizam sem editar o arquivo
+  const q = new URLSearchParams(location.search);
+  const nome = (q.get('para') || 'Erick').split(' ')[0];
+  document.getElementById('first').textContent = nome;
+  document.getElementById('first2').textContent = nome;
+  const wa = (q.get('wa') || '5511978285513').replace(/\D/g, '');
+  document.querySelectorAll('.wa').forEach(a => a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Quero aprovar a proposta da Zayvon.'));
+  document.querySelectorAll('.wa-chat').forEach(a => { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Vi a proposta da Zayvon e queria conversar.'); a.target = '_blank'; a.rel = 'noopener'; });
+  if (q.has('pdf')) {
+    document.querySelectorAll('details').forEach(d => d.open = true);
+    // PDF em página única e contínua, do tamanho da proposta
+    addEventListener('load', () => document.fonts.ready.then(() => {
+      const st = document.createElement('style');
+      st.textContent = '.end { padding-top:96px !important; padding-bottom:56px !important; } @page { size:1280px ' + (document.documentElement.scrollHeight - 120) + 'px; margin:0; }';
+      document.head.append(st);
+      document.documentElement.dataset.ready = '1';
+    }));
+  }
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>
