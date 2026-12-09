@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Muse atendendo o seu Direct e agendando reuniões · Maiky Miguel · Zayvon</title>
+<meta name="description" content="Os comandos para o Muse, o agente de inteligência artificial da Meta, montar a lista de empresários, atender o Direct do Instagram e marcar reuniões na Google Agenda. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#116BF8; --azul-medio:#052698; --azul-escuro:#031452; --ciano:#21BCEE;
+    --cinza:#5A6072; --cinza-claro:#878EA0; --fundo:#FFFFFF; --fundo-2:#F4F7FB;
+    --linha:#DCE3EB; --verde:#1F8A4C; --vermelho:#C8372D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--cinza);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro);line-height:1.15;margin:0}
+  h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:16px}
+  h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  p{margin:0 0 14px}
+  strong{color:var(--azul-escuro)}
+  .mark{background:linear-gradient(transparent 58%, rgba(33,188,238,.55) 58%);padding:0 2px}
+  .eyebrow{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+
+  /* capa (escura, com a logo) */
+  .capa{background:var(--azul-escuro);padding:40px 0 56px;border-bottom:4px solid var(--azul)}
+  .capa .logo{height:26px;display:block;margin-bottom:44px}
+  .capa .eyebrow{color:var(--ciano)}
+  .capa .mark{background:none;color:var(--ciano);padding:0}
+  .capa .promessa{font-size:20px;color:#C9D6EE;margin-top:18px;max-width:640px}
+  .tempo{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px}
+
+  section{padding:48px 0;border-bottom:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+  .passo{background:var(--fundo-2);border-radius:14px;padding:20px}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px "Instrument Sans",sans-serif;margin-bottom:10px}
+
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--azul-medio);background:var(--fundo-2);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+  .bloco{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .bloco p:last-child{margin:0}
+  ol.how,ul.how{margin:8px 0 0;padding-left:22px}
+  ol.how li,ul.how li{margin-bottom:8px}
+  .aviso{font-size:15px;color:var(--cinza-claro)}
+
+  .degrau{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-top:1px dashed var(--linha)}
+  .degrau:first-of-type{border-top:0}
+  .num{width:72px;height:72px;border-radius:16px;background:var(--azul-medio);color:#fff;display:grid;place-items:center;font:700 32px "Instrument Sans",sans-serif}
+  .degrau.ult .num{background:var(--azul)}
+
+  /* calculadora */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+  .calc label{font-size:14px;font-weight:600;color:var(--azul-medio)}
+  .calc input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;font:500 17px "Instrument Sans",sans-serif;color:var(--azul-escuro)}
+  .calc input:focus{outline:2px solid var(--azul);border-color:transparent}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--fundo-2);border-radius:14px;padding:16px}
+  .card .k{font-size:13px;color:var(--cinza-claro)}
+  .card .v{font:700 26px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+  .card.destaque{background:var(--azul)} .card.destaque .k{color:#D8E6FF} .card.destaque .v{color:#fff}
+  .leitura{margin-top:16px}
+
+  /* diagnóstico */
+  .perg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .perg input{margin-top:4px;width:20px;height:20px;accent-color:var(--azul);flex:none}
+  .perg:has(input:checked){background:var(--fundo-2);border-color:var(--azul)}
+  .nota{font:700 28px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl{overflow-x:auto}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+  th{color:var(--azul-medio);font-weight:600;background:var(--fundo-2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+  .prompt{border:1px solid var(--linha);border-radius:14px;padding:18px;margin:16px 0}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;background:var(--fundo-2);border-radius:10px;padding:14px;margin:10px 0 12px;font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(.93)} .btn.grande{font-size:17px;padding:14px 26px}
+
+  /* quem preparou */
+  .autor{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center}
+  .autor img{width:160px;height:160px;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block;border:4px solid var(--fundo-2)}
+  .autor .nome{font:700 24px "Instrument Sans",sans-serif;color:var(--azul-escuro);margin-bottom:2px}
+  .autor .cargo{color:var(--azul);font-weight:600;margin-bottom:12px}
+
+  .proximo{background:var(--azul-escuro);color:#fff;border-radius:18px;padding:32px;margin:48px 0}
+  .proximo h2{color:#fff}
+  .proximo p{color:#D2DDF2;margin:0}
+  .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+
+  footer{background:var(--azul-escuro);padding:32px 0 44px;font-size:14px;color:#9FB0D0}
+  footer img{height:22px;display:block;margin-bottom:14px}
+  @media (max-width:560px){.degrau{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:26px}.proximo{padding:24px}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:150px;height:150px}}
+
+  /* figura e caminho com logos */
+  .fig{margin:18px 0;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
+  .fig img{width:100%;display:block}
+  .fig figcaption{padding:10px 16px;font-size:14px;color:var(--cinza);border-top:1px solid var(--linha)}
+  .caminho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .caminho .n{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--azul-escuro);font-size:15px}
+  .caminho .n img{height:24px;width:auto}
+  .caminho .n.ok{background:var(--azul);border-color:var(--azul);color:#fff}
+  .caminho .s{color:#F26A1B;font-weight:800;font-size:22px;line-height:1}
+  .caminho.peq .n{font-size:14px;padding:6px 10px}
+  .regras{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:12px;padding:12px 16px;margin:14px 0}
+  .regras p{margin:0}
+  /* foto do autor: maior, sem corte e sem círculo (só cantos levemente arredondados) */
+  .autor{grid-template-columns:280px 1fr;gap:36px;align-items:start}
+  .autor img{width:280px;height:auto;object-fit:contain;object-position:center;border-radius:18px;border:0;box-shadow:0 10px 28px rgba(3,20,82,.14)}
+  @media (max-width:760px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(280px,78%)}}
+  /* calculadora */
+  td input[type=number]{width:100%;min-width:70px;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font:500 15px "Instrument Sans",sans-serif;color:var(--azul-escuro);background:#fff}
+  td input[type=number]:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+  @page{size:A4;margin:12mm 12mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;line-height:1.38}
+    .capa{padding:14px 0 16px}.capa .logo{margin-bottom:14px;height:20px}
+    h1{font-size:26px}h2{font-size:18px;margin-bottom:8px}h3{font-size:13.5px;margin-bottom:4px}
+    section{padding:12px 0}
+    .degrau,.prompt,.bloco,.tbl,.passo,.autor,.proximo,.fig{break-inside:avoid}
+    .prompt .btn,.btn.copiar{display:none}
+    footer{padding:10px 0 8px}a{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <img class="logo" src="logo-branca.png" alt="Zayvon">
+    <div class="eyebrow">Material gratuito · Maiky Miguel</div>
+    <h1>O <span class="mark">Muse</span> atendendo o seu Direct e agendando reuniões</h1>
+    <p class="promessa">O Muse é o agente de inteligência artificial da Meta. Aqui estão os comandos prontos para ele montar a lista de empresários, conversar no Direct do Instagram e marcar na sua Google Agenda.</p>
+    <span class="tempo">Leitura de 10 minutos · o primeiro passo você faz hoje</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>O caminho, em uma linha</h2>
+    <div class="caminho">
+      <div class="n">Instagram</div><span class="s">→</span>
+      <div class="n ok">Muse conversa</div><span class="s">→</span>
+      <div class="n"><img src="logos/google-agenda-2026.svg" alt="">Google Agenda marca</div><span class="s">→</span>
+      <div class="n">CRM guarda</div>
+    </div>
+    <div class="bloco"><p><strong>CRM</strong> é o sistema onde o seu time guarda os contatos e acompanha cada venda. <strong>Reunião qualificada</strong> é a conversa com quem decide ou influencia a compra, tem verba ou está levantando e quer resolver nos próximos meses.</p></div>
+    <div class="bloco"><p>Este material é para quem vende para <strong>empresários e donos de empresa</strong> e já usa o Instagram como canal. Quem conduz a reunião continua sendo você.</p></div>
+  </section>
+
+  <section id="passos">
+    <div class="eyebrow">O passo a passo</div>
+    <h2>Seis passos, do Direct à agenda</h2>
+
+    <div class="degrau">
+      <div class="num">1</div>
+      <div>
+        <h3>Escreva quem é o seu cliente e o que é uma reunião qualificada</h3>
+        <p>Sem essa definição, o Muse marca reunião com qualquer um.</p>
+        <div class="tbl"><table>
+          <tr><th>Critério</th><th>Entra na agenda</th><th>Fica de fora</th></tr>
+          <tr><td>Quem é</td><td>Dono, sócio ou diretor de empresa</td><td>Só está curioso</td></tr>
+          <tr><td>Empresa</td><td>[O TIPO DE EMPRESA QUE VOCÊ ATENDE]</td><td>Fora do seu público</td></tr>
+          <tr><td>Prazo</td><td>Quer resolver em até 3 meses</td><td>Sem prazo</td></tr>
+          <tr><td>Problema</td><td>[O PROBLEMA QUE VOCÊ RESOLVE]</td><td>O que você não resolve</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">2</div>
+      <div>
+        <h3>Conecte o Instagram, as mensagens do Instagram e a Google Agenda ao Muse</h3>
+        <p>No aplicativo do Muse, abra as conexões (os conectores) e ligue as três. São conexões separadas: o Instagram, as mensagens do Instagram e a Google Agenda. Na Google Agenda, deixe ligada a permissão de criar eventos.</p>
+        <div class="tbl"><table>
+          <tr><th>Conexão</th><th>Para que serve</th></tr>
+          <tr><td>Instagram</td><td>Ver perfis, bio e posts públicos</td></tr>
+          <tr><td>Mensagens do Instagram</td><td>Ler e responder o Direct</td></tr>
+          <tr><td>Google Agenda</td><td>Ver os horários livres e criar a reunião</td></tr>
+        </table></div>
+        <p class="aviso"><strong>Confira antes de começar:</strong> as conexões disponíveis mudam com o tempo e com o país. Se alguma não aparecer na sua conta, não siga para o passo 3.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">3</div>
+      <div>
+        <h3>Peça ao Muse a lista de empresários, para você aprovar</h3>
+        <p>O Muse procura, filtra e monta a lista. Ele não envia nada até você aprovar. Antes de rodar, abra o seu CRM e copie a lista de quem já foi abordado, para ele não repetir ninguém.</p>
+        <div class="prompt">
+          <span class="tag">Comando para o Muse montar a lista</span>
+<pre>Você é meu assistente de prospecção no Instagram. Meu @ é [SEU @]. Eu vendo [SEU SERVIÇO] para [TIPO DE EMPRESA] e falo com donos, sócios e diretores. Meu objetivo é encontrar possíveis clientes que ainda NÃO me seguem, montar uma lista qualificada e só abordar depois que eu aprovar a lista.
+
+REGRAS OBRIGATÓRIAS:
+1. Antes de qualquer busca, confira se meu Instagram, minhas mensagens do Instagram e minha Google Agenda estão conectados. São conexões separadas. Se faltar alguma, me avise e pare.
+2. Trabalhe em lotes pequenos, de até 20 perfis por vez.
+3. Nunca envie mensagem sem eu aprovar a lista antes.
+4. Eu vou colar abaixo a lista de quem já está no meu CRM (os contatos que já foram abordados ou já conversaram comigo). Nunca aborde ninguém dessa lista.
+5. Antes de abordar, confira o histórico do Direct e as solicitações pendentes. Se já conversamos, não aborde como se fosse a primeira vez.
+6. Só considere possível cliente quem tiver evidência clara no @, nome ou bio de ser dono, sócio ou diretor de uma empresa do meu público. Se não der para confirmar, exclua.
+7. Exclua quem já me segue, concorrentes diretos, perfis sem foto, perfis parados há mais de 1 ano e perfis que não combinam com meu público.
+8. Nunca invente nome, preço, horário, prazo, resultado ou link. Só chame pelo primeiro nome se estiver claro no perfil.
+9. Se o Instagram der limite ou erro, pare os envios na hora, salve a fila e me avise quem ficou faltando. Não tente forçar.
+10. Não peça minha senha e não use conta de terceiros.
+
+COMO ENCONTRAR:
+- Busque contas por palavra-chave: [SEU NICHO, SEU TIPO DE EMPRESA E SUA CIDADE].
+- Olhe quem comenta em posts públicos de páginas do meu nicho. Quem comenta já mostrou interesse no tema.
+- Para cada candidato, analise @, nome, bio, número de seguidores e a data do último post.
+
+ENTREGA:
+Monte uma lista numerada com: @, nome, empresa e cargo se estiverem na bio, cidade, por que é um possível cliente e a mensagem sugerida. Entregue em formato de tabela, para eu colar no meu CRM. Espere minha aprovação.
+
+MENSAGEM DE ABERTURA (adapte só o nome e o tema):
+"Fala, [nome]! Vi o perfil da [empresa] e achei que faz sentido te chamar. Eu ajudo [público] a [resultado]. Posso te mostrar como funciona?"
+Curta, informal, sem textão e sem tentar vender na primeira mensagem. O objetivo é abrir conversa.
+
+Já abordados (do meu CRM): [COLE AQUI]</pre>
+          <button class="btn copiar" type="button">Copiar comando</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">4</div>
+      <div>
+        <h3><img src="logos/google-agenda-2026.svg" alt="" style="height:26px;vertical-align:-5px;margin-right:10px">O Muse atende o Direct e marca na Google Agenda</h3>
+        <p>Este é o comando que faz a conversa virar reunião. O Muse só oferece os horários que estão livres de verdade na sua Google Agenda.</p>
+        <div class="tbl"><table>
+          <tr><th>Ajuste na Google Agenda</th><th>Sugestão</th></tr>
+          <tr><td>Duração</td><td>30 minutos</td></tr>
+          <tr><td>Intervalo entre reuniões</td><td>15 minutos</td></tr>
+          <tr><td>Dias e horários</td><td>Só os que você consegue cumprir</td></tr>
+          <tr><td>Antecedência mínima</td><td>1 dia</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Comando para o Muse atender o Direct e agendar</span>
+<pre>Você atende o Direct do meu Instagram (@[SEU @]). Eu vendo [SEU SERVIÇO] para [TIPO DE EMPRESA] e falo com donos, sócios e diretores. O objetivo é conversar com quem me chamar e marcar uma reunião na minha Google Agenda.
+
+REGRAS:
+1. Antes de começar, confira se o Instagram, as mensagens do Instagram e a Google Agenda estão conectados. Se faltar alguma, me avise e pare.
+2. Responda no meu tom: curto, direto e informal. Sem textão.
+3. Faça no máximo 3 perguntas, uma por vez: qual o papel da pessoa na decisão, qual o problema que ela quer resolver e para quando.
+4. Só marque com quem se encaixa nesta ficha: [COLE A TABELA DO PASSO 1].
+5. Para quem se encaixa, ofereça até 3 horários que estejam LIVRES na minha Google Agenda, em dias úteis, de [HORÁRIO INICIAL] a [HORÁRIO FINAL], com 30 minutos de duração. Quando a pessoa escolher, crie o evento com o nome dela, a empresa e o problema que ela contou, e confirme o horário no Direct.
+6. Nunca marque dois eventos no mesmo horário. Se não houver horário livre, avise a pessoa que você volta com novas opções e me avise.
+7. Para quem não se encaixa, responda educado, sem agendar, e marque como "não encaixa".
+8. Nunca invente preço, prazo, resultado ou link. Se perguntarem o preço, diga que isso a gente vê na reunião.
+9. Se perguntarem se você é uma pessoa, diga a verdade: você é o assistente de [SEU NOME].
+10. Se a conversa sair do roteiro (reclamação, pedido que você não conhece, assunto delicado), pare e me avise.
+11. Se o Instagram der limite ou erro, pare e me avise.
+
+NO FIM DE CADA DIA, ME ENTREGUE:
+- quantas conversas começaram;
+- quantas reuniões foram marcadas, com dia, horário, empresa e problema;
+- quem não se encaixa;
+- quem ficou esperando resposta;
+- o que precisa de mim.
+Entregue em tabela, para eu colar no meu CRM.</pre>
+          <button class="btn copiar" type="button">Copiar comando</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">5</div>
+      <div>
+        <h3>Passe o resultado de cada rodada para o seu CRM</h3>
+        <p>O Muse entrega as tabelas. Você cola no CRM, para ninguém ser abordado duas vezes e para o time comercial ver o que aconteceu antes da reunião.</p>
+        <div class="tbl"><table>
+          <tr><th>Coluna</th><th>O que escrever</th></tr>
+          <tr><td>Nome, empresa e cargo</td><td>Como estava no perfil ou na conversa</td></tr>
+          <tr><td>@ do Instagram</td><td>Para achar a conversa de novo</td></tr>
+          <tr><td>Origem</td><td>Lista que o Muse montou ou pessoa que chamou no Direct</td></tr>
+          <tr><td>Situação</td><td>Abordado, respondeu, reunião marcada, não encaixa ou não abordar mais</td></tr>
+          <tr><td>Reunião</td><td>Dia e horário</td></tr>
+          <tr><td>Problema contado</td><td>Nas palavras da pessoa</td></tr>
+        </table></div>
+        <p>Quem disse que não tem interesse fica marcado como "não abordar mais". Esse nome volta para o passo 3, na lista de já abordados.</p>
+      </div>
+    </div>
+
+    <div class="degrau ult">
+      <div class="num">6</div>
+      <div>
+        <h3>Toda semana, olhe quatro números</h3>
+        <div class="tbl"><table>
+          <tr><th>Número</th><th>Se estiver baixo, olhe</th></tr>
+          <tr><td>Mensagens enviadas</td><td>Tamanho da lista e filtro do passo 1</td></tr>
+          <tr><td>Respostas</td><td>A mensagem de abertura: está curta e sem pressão?</td></tr>
+          <tr><td>Reuniões marcadas</td><td>Horários livres na Google Agenda e as 3 perguntas</td></tr>
+          <tr><td>Reuniões feitas</td><td>Confirmação na véspera</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="limites">
+    <div class="eyebrow">Cuidados</div>
+    <h2>O que fica com uma pessoa</h2>
+    <p>O Muse monta a lista, conversa e marca. Quem aprova a lista, confere as primeiras conversas e conduz a reunião é você.</p>
+    <p class="aviso"><strong>Comece pequeno:</strong> rode um lote de 10 perfis e leia todas as respostas antes de ampliar. O Muse age na sua conta do Instagram e na sua agenda, então confira o que ele fez.</p>
+    <p class="aviso">Este material não promete resultado. O que cada empresa alcança depende da oferta, do público e do time. Siga as regras do Instagram e da Meta, avise a pessoa de que ela está falando com um assistente se ela perguntar e respeite quem pedir para não ser chamado de novo.</p>
+  </section>
+
+  <section id="autor">
+    <div class="eyebrow">Quem preparou este material</div>
+    <div class="autor">
+      <img src="foto-maiky.png" alt="Maiky Miguel">
+      <div>
+        <div class="nome">Maiky Miguel</div>
+        <div class="cargo">Zayvon Assessoria</div>
+        <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
+        <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
+        <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="proximo">
+    <h2>O próximo passo</h2>
+    <p>Se quiser olhar a conta da sua meta junto, é só pedir uma conversa.</p>
+    <p style="margin-top:20px"><a class="btn grande" href="https://cal.com/maiky-miguel-rh5mjb/40min?overlayCalendar=true" target="_blank" rel="noopener">Pedir uma conversa</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-branca.png" alt="Zayvon">
+    <span>Maiky Miguel · Zayvon Assessoria</span>
+    <p style="margin-top:12px">Material gratuito. Este material não promete resultado. Muse, Meta, Instagram e Google são marcas de seus respectivos donos.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const pre = b.parentElement.querySelector('pre');
+    const label = b.textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = label, 1800); };
+    const manual = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: aperte Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(ok).catch(manual); else manual();
+  }));
+</script>
+</body>
+</html>
