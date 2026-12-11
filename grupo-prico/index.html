@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta Lançamento do Canteiro · Zayvon</title>
+<link rel="icon" href="icon-zayvon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:"GT Planar"; src:url("gt-planar-regular.otf") format("opentype"); unicode-range:U+0000-007F; font-display:swap; }
+  :root { --ink:#0A0A0A; --blue:#0B5CE0; --blue-lt:#5AA0FF; --line:#D5DAE1; --soft:#F4F5F7; --ease:cubic-bezier(.2,.7,.1,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#fff; color:var(--ink); font-family:"Instrument Sans", Arial, sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .tag { display:block; font-family:"GT Planar", "Instrument Sans", sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#374151; }
+  a, button { -webkit-tap-highlight-color:transparent; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  h1, h2, h3, h4 { font-family:"Instrument Sans", Arial, sans-serif; font-weight:400; }
+  h1 { font-size:clamp(38px, 5vw, 64px); line-height:1.02; letter-spacing:-.035em; }
+  h2 { font-size:clamp(34px, 4.6vw, 60px); line-height:1.1; letter-spacing:-.023em; }
+  .blue { color:var(--blue); }
+
+  .nav { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; width:min(820px, calc(100% - 32px)); background:#fff; border:1px solid var(--line); border-radius:6px; display:flex; justify-content:space-between; align-items:center; padding:10px 10px 10px 22px; }
+  .nav img { height:16px; display:block; }
+  .nav-links { display:flex; gap:32px; font-size:14px; font-family:"GT Planar", "Instrument Sans", sans-serif; }
+  .nav-links a { color:var(--ink); text-decoration:none; padding:12px 0; transition:color .2s; }
+  .nav-links a:hover { color:var(--blue); }
+  .pill { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:#fff; text-decoration:none; border-radius:4px; padding:0 20px; min-height:44px; font-size:14px; transition:background .3s; }
+  .pill:hover { background:var(--blue); }
+  .pill.big { padding:0 32px; min-height:64px; font-size:17px; }
+  .pill svg { width:20px; height:20px; flex:none; }
+
+  .hero { padding-top:176px; text-align:center; }
+  .hero h1 { margin:24px 0 32px; }
+  .hero p { font-size:clamp(18px, 1.8vw, 20px); max-width:50ch; margin:0 auto; color:#1F2937; }
+  .facts { display:grid; grid-template-columns:repeat(3, 1fr); margin-top:96px; border-top:2px solid var(--ink); text-align:left; }
+  .facts div { padding:24px 24px 0 0; display:flex; flex-direction:column; gap:8px; }
+  .facts div + div { padding-left:24px; border-left:1px solid var(--line); }
+  .facts b { display:block; font-size:clamp(32px, 3.8vw, 48px); font-weight:500; letter-spacing:-.02em; line-height:1.1; }
+  .facts span { font-size:15px; color:#1F2937; }
+
+  section.wrap { padding-top:128px; }
+  .center { display:grid; grid-template-columns:1.4fr 1fr; gap:24px 64px; align-items:end; }
+  .center .tag { grid-column:1 / -1; }
+  .center h2 { max-width:16ch; }
+  .center > p { max-width:40ch; color:#1F2937; font-size:18px; padding-bottom:8px; }
+
+  /* faixas pretas: fundo preto, cartões brancos */
+  .band { background:var(--ink); color:#fff; margin-top:128px; padding:128px 0; }
+  .band .tag { color:#C7CEDA; }
+  .band .blue { color:var(--blue-lt); }
+  .band .center > p { color:#E5E7EB; }
+
+  .tiles { display:grid; grid-template-columns:1fr; gap:12px; margin-top:64px; }
+  .tile { position:relative; background:#fff; color:var(--ink); padding:40px; display:flex; flex-direction:column; gap:32px; border-radius:8px; }
+  .tile .top { display:flex; align-items:flex-start; min-height:44px; }
+  .ic { width:44px; height:44px; padding:10px; border-radius:8px; background:var(--blue); color:#fff; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .chip { position:absolute; top:40px; right:40px; background:var(--blue); color:#fff; font-size:16px; font-weight:700; padding:10px 16px; border-radius:6px; white-space:nowrap; }
+  .tile h3 { font-size:clamp(26px, 2.6vw, 34px); letter-spacing:-.025em; line-height:1.15; margin-bottom:12px; }
+  .tile p { color:#1F2937; max-width:44ch; line-height:1.6; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; align-items:start; }
+  .checks { list-style:none; display:flex; flex-direction:column; margin-top:52px; }
+  .checks li { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.4; }
+  .checks li.sub { font-weight:700; color:var(--blue); padding-top:24px; border-top:0; }
+  .checks li.sub:first-child { padding-top:0; }
+  .checks li.sub::before { display:none; }
+  .checks li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex:none; margin-top:7px; }
+
+  /* funil em azul */
+  .tile.blue-tile { background:var(--blue); color:#fff; }
+  .tile.blue-tile .ic { background:#fff; color:var(--blue); }
+  .tile.blue-tile p { color:#fff; }
+  .flow { list-style:none; display:flex; flex-direction:column; }
+  .flow li { display:flex; gap:20px; padding:18px 0; border-top:1px solid rgba(255,255,255,.45); }
+  .flow li:first-child { border-top:0; }
+  .flow span { font-size:13px; color:#fff; padding-top:4px; min-width:24px; font-family:"GT Planar", "Instrument Sans", sans-serif; font-weight:700; }
+  .flow b { display:block; font-weight:500; font-size:20px; color:#fff; }
+  .flow small { display:block; font-size:15px; color:#fff; margin-top:2px; }
+
+  /* equipe */
+  .team { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:64px; max-width:760px; margin-left:auto; margin-right:auto; }
+  .person { background:#111; border-radius:12px; overflow:hidden; }
+  .person img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+  .person div { padding:20px 20px 24px; }
+  .person small { display:block; color:var(--blue-lt); font-size:15px; font-weight:500; }
+  .person b { display:block; font-weight:500; font-size:22px; letter-spacing:.02em; text-transform:uppercase; color:#fff; margin-top:4px; }
+
+  /* investimento */
+  .price { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:64px; }
+  .p { border-radius:8px; padding:40px; display:flex; flex-direction:column; color:#fff; }
+  .p.main { background:var(--blue); }
+  .p.dark { background:var(--ink); }
+  .p small { font-size:16px; font-weight:500; color:#fff; }
+  .val { font-size:clamp(64px, 9vw, 112px); font-weight:500; letter-spacing:-.045em; line-height:1; margin:24px 0; color:#fff; }
+  .val sup { font-size:.3em; letter-spacing:0; vertical-align:top; position:relative; top:.3em; margin-right:.15em; }
+  .val sub { font-size:.2em; letter-spacing:0; vertical-align:baseline; }
+  .lines { list-style:none; margin-top:auto; }
+  .lines li { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid rgba(255,255,255,.5); font-size:17px; }
+  .lines li b { font-weight:700; white-space:nowrap; }
+  .extra { margin-top:12px; background:var(--blue); color:#fff; border-radius:8px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .extra .n { font-size:clamp(36px, 4.4vw, 56px); font-weight:500; letter-spacing:-.03em; line-height:1.1; }
+  .extra .n sub { font-size:.4em; letter-spacing:0; }
+  .extra p { color:#fff; max-width:46ch; font-size:16px; }
+  .terms { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:12px; }
+  .terms span { background:#fff; border:1.5px solid var(--ink); border-radius:8px; padding:20px 24px; font-size:16px; font-weight:500; }
+
+  .steps { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); margin-top:64px; border-top:2px solid var(--ink); }
+  .steps li { padding:24px 24px 0 0; }
+  .steps li + li { padding-left:24px; border-left:1px solid var(--line); }
+  .steps span { font-family:"GT Planar", "Instrument Sans", sans-serif; font-size:13px; font-weight:700; color:var(--blue); }
+  .steps b { display:block; font-weight:500; font-size:22px; letter-spacing:-.01em; margin:8px 0; }
+  .steps p { color:#1F2937; font-size:15px; }
+
+  .faq { margin-top:64px; border-top:2px solid var(--ink); }
+  .faq details { border-bottom:1px solid var(--line); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px 0; font-size:clamp(18px, 1.8vw, 21px); letter-spacing:-.01em; min-height:44px; transition:color .2s; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary:hover { color:var(--blue); }
+  .faq summary i { position:relative; width:14px; height:14px; flex:none; }
+  .faq summary i::before, .faq summary i::after { content:""; position:absolute; left:0; top:6.5px; width:14px; height:1.5px; background:currentColor; transition:transform .35s var(--ease); }
+  .faq summary i::after { transform:rotate(90deg); }
+  .faq details[open] summary i::after { transform:rotate(0); }
+  .faq details p { color:#1F2937; max-width:62ch; padding:0 0 24px; line-height:1.6; }
+
+  .end { padding-top:160px; padding-bottom:128px; text-align:center; }
+  .end h2 { margin:0 auto 32px; max-width:700px; }
+  .ctas { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .ghost-btn { background:#fff; color:var(--ink); border:1.5px solid var(--ink); }
+  .ghost-btn:hover { background:#25D366; border-color:#25D366; color:#fff; }
+  .wa-float { position:fixed; right:24px; bottom:24px; z-index:60; display:flex; align-items:center; gap:10px; height:56px; padding:0 18px 0 16px; border-radius:28px; background:#25D366; color:#fff; text-decoration:none; font-size:15px; box-shadow:0 10px 30px -10px rgba(0,0,0,.35); transition:transform .3s var(--ease); }
+  .wa-float svg { width:26px; height:26px; }
+  .wa-float:hover { transform:translateY(-2px); }
+  footer { border-top:1px solid var(--line); padding:28px 0; }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#374151; }
+  footer img { height:14px; }
+
+  @media screen and (max-width:900px) {
+    .nav-links { display:none; }
+    .center { grid-template-columns:1fr; }
+    .two { grid-template-columns:1fr; }
+    .checks { margin-top:8px; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .steps li:nth-child(3) { padding-left:0; border-left:0; }
+    .steps li:nth-child(n+3) { margin-top:24px; border-top:1px solid var(--line); }
+  }
+  @media screen and (max-width:600px) {
+    .hero { padding-top:136px; }
+    .hero h1 br { display:none; }
+    .facts, .price, .terms { grid-template-columns:1fr; }
+    .tile, .p { padding:32px 24px; }
+    .tile .top { margin-bottom:8px; }
+    .chip { top:32px; right:24px; font-size:14px; padding:8px 12px; }
+    .extra { padding:28px 24px; }
+    .band { margin-top:96px; padding:96px 0; }
+    .facts div { padding:24px 0; }
+    .facts div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+    section.wrap { padding-top:96px; }
+    .team { gap:12px; }
+    .person div { padding:14px 14px 18px; }
+    .person b { font-size:17px; }
+    .steps { grid-template-columns:1fr; }
+    .steps li, .steps li + li { padding-left:0; border-left:0; }
+    .steps li + li { margin-top:24px; border-top:1px solid var(--line); padding-top:24px; }
+    .wa-float { width:56px; padding:0; justify-content:center; }
+    .wa-float span { display:none; }
+  }
+  @media print {
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .nav, .wa-float { display:none !important; }
+    .tile, .p, .terms, .faq details, .facts, .center, .extra, .person { break-inside:avoid; }
+  }
+  .tbl { width:100%; border-collapse:collapse; margin-top:48px; font-size:15px; }
+  .tbl th { background:var(--ink); color:#fff; text-align:left; font-weight:500; padding:14px 16px; }
+  .tbl td { padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tbl td:first-child { font-weight:700; }
+  .tbl.num td:not(:first-child), .tbl.num th:not(:first-child) { text-align:right; white-space:nowrap; }
+  .tbl.num td:first-child { font-weight:400; }
+  .tbl tr.key td { font-weight:700; background:#EEF4FF; }
+  .tbl tr.hyp td:not(:first-child) { color:var(--blue); }
+  .tbl input.ci { font:inherit; font-weight:600; color:var(--blue); text-align:right; width:110px; border:0; border-bottom:1.5px solid var(--blue); background:#F3F7FE; padding:4px 6px; border-radius:4px 4px 0 0; }
+  .tbl input.ci:focus { outline:2px solid var(--blue); }
+  .calchint { margin-top:16px; font-size:15px; color:#555; }
+  .calc { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:48px; }
+  .calc label { display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:500; border:1.5px solid var(--ink); border-radius:8px; padding:16px 20px; }
+  .calc input { font:inherit; font-size:26px; font-weight:500; border:0; border-bottom:2px solid var(--blue); padding:4px 0; width:100%; background:transparent; color:var(--ink); }
+  .note2 { margin-top:24px; font-size:15px; color:#1F2937; max-width:80ch; }
+  .note2 li { margin:6px 0 6px 20px; }
+  .who { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:48px; }
+  .who div { border:1.5px solid var(--ink); border-radius:8px; padding:24px; }
+  .who b { display:block; font-size:20px; font-weight:500; margin-bottom:8px; color:var(--blue); }
+  .rule { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .rule div { border-radius:8px; padding:24px 28px; color:#fff; font-size:17px; }
+  .rule b { display:block; font-size:24px; font-weight:500; margin-bottom:6px; }
+  .scroll { overflow-x:auto; }
+  .aka { display:inline-block; margin:2px 0 14px; padding:5px 12px; border-radius:999px; background:#E6EFFD; color:var(--blue); font-size:14px; font-weight:600; }
+  @media screen and (max-width:900px) { .calc, .who, .rule { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <img src="logo-zayvon.png" alt="Zayvon">
+  <nav class="nav-links"><a href="#entrega">Entrega</a><a href="#projecao">Projeção</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
+  <a class="pill wa" href="#">Aprovar proposta</a>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <span class="tag">Proposta · Grupo Prico Tecnologia</span>
+    <h1>Lançamento do Canteiro:<br> site, funil e <span class="blue">custo de cada assinante.</span></h1>
+    <p>Perfis, site do grupo, lista de espera, tráfego pago e um painel que mostra quanto custa conquistar cada pagante. Montado e operado pela Zayvon.</p>
+    <div class="facts">
+      <div><b>R$ 4.400</b><span>implantação, valor único</span></div>
+      <div><b>R$ 2.197/mês</b><span>tráfego pago + CRM</span></div>
+      <div><b>3 meses</b><span>compromisso mínimo</span></div>
+    </div>
+  </div>
+
+  <section id="entrega" class="band"><div class="wrap">
+    <div class="center">
+      <span class="tag">O que entregamos</span>
+      <h2>Perfis e site montados. <span class="blue">Tráfego e CRM todo mês.</span></h2>
+      <p>Exatamente o que o briefing pede, com o valor de cada parte.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <span class="chip">R$ 900 · único</span>
+        <div class="two"><div><h3>Três perfis no Instagram</h3><p>Prico apresenta o grupo, Canteiro concentra o lançamento e Precify recebe a apresentação inicial.</p></div>
+          <ul class="checks">
+            <li>Criação e configuração dos três perfis em nome da Prico</li>
+            <li>Imagem de perfil, bio e destaques</li>
+            <li>Links rastreáveis por perfil e por origem</li>
+            <li>Ligação com o @meu.custo para encaminhar a audiência do fundador ao Canteiro</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <span class="chip">R$ 3.500 · único</span>
+        <div class="two"><div><h3>Site do Grupo Prico</h3><span class="aka">Landing page institucional + landing page de venda</span><p>Navegação adaptada ao celular e uma página por software.</p></div>
+          <ul class="checks">
+            <li>Página do grupo e dos produtos</li>
+            <li>Página do Canteiro com o benefício do produto e a lista de espera</li>
+            <li>Na abertura das vendas: planos e botão de assinatura ligado ao pagamento</li>
+            <li>Página "Em breve" do Precify, preparada para ativar a compra</li>
+            <li>Política de privacidade e termos</li>
+            <li>Domínio conectado e duas rodadas de ajustes</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <span class="chip">R$ 397/mês</span>
+        <div class="two"><div><h3>Funil do Canteiro</h3><span class="aka">CRM</span><p>Do primeiro contato ao primeiro pagamento, com a origem registrada em cada etapa.</p></div>
+          <ul class="checks">
+            <li>Lista de espera ligada ao CRM, com origem e campanha de cada contato</li>
+            <li>Mensagens de boas-vindas, demonstração e convite de lançamento por e-mail ou WhatsApp (textos escritos pela Zayvon)</li>
+            <li>Teste do cadastro antes da captação</li>
+            <li>Teste da compra antes dos anúncios de venda</li>
+            <li>Integração nativa com Meta Ads e Google Ads</li>
+            <li>Acesso de administrador à base de contatos, com exportação quando quiserem</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <span class="chip">Incluído no CRM</span>
+        <div class="two"><div><h3>Medição e painel</h3><span class="aka">Feito no CRM, com dados do Meta Ads e Google Ads</span><p>Para saber quanto custa cada assinante, separado por origem.</p></div>
+          <ul class="checks">
+            <li>Rastreamento de visitas, leads e compras por origem e campanha</li>
+            <li>Painel por período, origem e campanha: gasto, volumes, taxas de avanço e custo por novo pagante</li>
+            <li>Separação entre orgânico, mídia paga e origem desconhecida</li>
+            <li>Compras diretas, fora da lista, contadas à parte</li>
+            <li>Conferência dos pagantes únicos com a cobrança do site ou aplicativo</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="top"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        <span class="chip">R$ 1.800/mês</span>
+        <div class="two"><div><h3>Gestão do Canteiro</h3><span class="aka">Gestão de tráfego pago</span><p>Operação do tráfego pago e do funil, com revisão constante das conversões.</p></div>
+          <ul class="checks">
+            <li>Meta Ads: Instagram e Facebook</li>
+            <li>Google Ads: pesquisa e YouTube</li>
+            <li>Criação e configuração das contas de anúncio, pixel e conversões</li>
+            <li>Definição de público, oferta, canal inicial e verba de teste</li>
+            <li>Campanhas de captação para a lista de espera e, com a assinatura disponível, campanhas de venda</li>
+            <li>Remarketing para quem visitou e não se cadastrou ou não assinou</li>
+            <li>Criativos e copy dos anúncios, usando também os vídeos do fundador</li>
+            <li>Testes de públicos, criativos e páginas</li>
+            <li>Otimização da verba toda semana</li>
+            <li>Painel atualizado toda semana e revisão a cada 15 dias, com a maior perda e o próximo ajuste</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="funil" class="wrap">
+    <div class="center">
+      <span class="tag">Funil do Canteiro</span>
+      <h2>O que fazemos e <span class="blue">o que vocês acompanham.</span></h2>
+      
+    </div>
+<div class="scroll"><table class="tbl"><tr><th>Etapa</th><th>O que a Zayvon executa</th><th>O que o grupo acompanha</th></tr><tr><td>Prospecção</td><td>Direcionar o público dos anúncios e dos perfis à página do produto.</td><td>Alcance e visitas por origem. Se houver abordagem direta, contatos abordados e respostas.</td></tr><tr><td>Captação</td><td>Registrar cada contato válido na lista de espera, com a origem e a campanha.</td><td>Leads únicos, conversão de visitante em lead e custo por lead da mídia paga.</td></tr><tr><td>Interesse</td><td>Enviar boas-vindas, demonstração e convite de lançamento por e-mail ou WhatsApp.</td><td>Leads que acessaram a demonstração ou a oferta e taxa de avanço sobre os captados.</td></tr><tr><td>Assinatura</td><td>Acompanhar cadastro ou teste, início da compra e primeiro pagamento confirmado.</td><td>Compras iniciadas, novos pagantes, conversão de lead em pagante e receita recebida.</td></tr></table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="center">
+      <span class="tag">Responsabilidades</span>
+      <h2>Quem faz <span class="blue">o quê.</span></h2>
+      
+    </div>
+    <div class="who">
+      <div><b>Fundador</b>Grava os vídeos e mantém o @meu.custo.</div>
+      <div><b>Prico</b>Aprova a oferta, o preço dos planos e as peças.</div>
+      <div><b>Equipe técnica da Prico</b>Integra a compra no aplicativo, seguindo a especificação de rastreamento da Zayvon, para ligar cada assinatura à origem do contato.</div>
+      <div><b>Zayvon</b>Monta perfis, site, funil e painel, adapta os vídeos, cria as peças e opera os anúncios.</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="center">
+      <span class="tag">Prazos</span>
+      <h2>Lista de espera no ar <span class="blue">em 3 semanas.</span></h2>
+      <p>Contadas a partir da assinatura do contrato e do envio dos materiais.</p>
+    </div>
+    <ol class="steps">
+      <li><span>Semanas 1 a 3</span><b>Implantação</b><p>Perfis, site, lista de espera, rastreamento e teste do cadastro.</p></li>
+      <li><span>Semanas 4 a 7</span><b>Pré-lançamento</b><p>Campanhas de captação. A cobrança mensal começa aqui.</p></li>
+      <li><span>Lançamento</span><b>Abertura das vendas</b><p>Teste da compra, planos no ar e anúncios de venda.</p></li>
+      <li><span>90 dias</span><b>Vendas e ajustes</b><p>Painel semanal e revisão a cada 15 dias.</p></li>
+    </ol>
+  </section>
+
+  <section id="investimento" class="wrap">
+    <div class="center">
+      <span class="tag">Investimento</span>
+      <h2>Honorários, verba e terceiros <span class="blue">separados.</span></h2>
+      
+    </div>
+    <div class="price">
+      <div class="p main">
+        <small>Implantação · valor único</small>
+        <div class="val"><sup>R$</sup>4.400</div>
+        <ul class="lines">
+          <li><span>Três perfis no Instagram</span><b>R$ 900</b></li>
+          <li><span>Site do Grupo Prico</span><b>R$ 3.500</b></li>
+        </ul>
+      </div>
+      <div class="p dark">
+        <small>Mensal · tráfego pago + CRM</small>
+        <div class="val"><sup>R$</sup>2.197<sub>/mês</sub></div>
+        <ul class="lines">
+          <li><span>Gestão do Canteiro (tráfego pago)</span><b>R$ 1.800</b></li>
+          <li><span>CRM: funil do Canteiro, medição e painel</span><b>R$ 397</b></li>
+          <li><span>Compromisso mínimo</span><b>3 meses</b></li>
+          <li><span>Total do compromisso mínimo</span><b>R$ 10.991</b></li>
+          <li><span>Período completo do lançamento (4 meses)</span><b>R$ 13.188</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="extra">
+      <div class="n">R$ 12.000<sub> de verba recomendada</sub></div>
+      <p>R$ 3.000 no pré-lançamento e R$ 3.000 por mês nos 3 meses de vendas. Paga direto às plataformas, fora dos honorários.</p>
+    </div>
+    <div class="rule">
+      <div style="background:var(--blue)"><b>Ampliar a verba</b>se o custo por novo pagante ficar abaixo de R$ 300 por duas semanas.</div>
+      <div style="background:var(--ink)"><b>Reduzir ou pausar</b>se passar de R$ 600 por duas semanas. Ajustamos página e anúncios antes de voltar a investir.</div>
+    </div>
+    <div class="scroll"><table class="tbl">
+      <tr><th>Terceiros (pagos pela Prico)</th><th>Estimativa</th></tr>
+      <tr><td>Domínio</td><td>Cerca de R$ 40 por ano</td></tr>
+      <tr><td>Hospedagem do site (Zayvon)</td><td>R$ 35 por mês</td></tr>
+      <tr><td>Disparos de WhatsApp pela API oficial da Meta, se usados</td><td>Cobrados pela Meta conforme volume</td></tr>
+      <tr><td>Total estimado no período</td><td>R$ 600 (usado na projeção)</td></tr>
+      <tr><td>Cotados à parte</td><td>Lançamento do Precify, canais e conteúdos adicionais</td></tr>
+    </table></div>
+  </section>
+
+  <section id="projecao" class="wrap">
+    <div class="center">
+      <span class="tag">Projeção de vendas e retorno</span>
+      <h2>Pré-lançamento e <span class="blue">90 dias de vendas.</span></h2>
+      <p>Mesma oferta e mesma verba nos três cenários. Altere os campos abaixo e a tabela recalcula.</p>
+    </div>
+    <div class="calc">
+      <label>Preço do plano (R$/mês), a confirmar<input id="preco" type="number" value="97" min="0"></label>
+      <label>Cobranças médias por assinante nos 90 dias<input id="cob" type="number" value="2" step="0.1" min="0"></label>
+      <label>Taxas, impostos e custos variáveis (%)<input id="cv" type="number" value="15" min="0" max="100"></label>
+      <label>Cancelamento de assinantes por mês (%)<input id="churn" type="number" value="10" min="0" max="100"></label>
+    </div>
+<div class="scroll"><table class="tbl num" id="proj"><tr><th>Indicador no período</th><th>Conservador</th><th>Base</th><th>Favorável</th></tr><tr class="hyp"><td>Investimento em anúncio (R$)</td><td><input class="ci" type="number" min="0" step="any" data-k="inv" data-s="0" value="10000"></td><td><input class="ci" type="number" min="0" step="any" data-k="inv" data-s="1" value="10000"></td><td><input class="ci" type="number" min="0" step="any" data-k="inv" data-s="2" value="10000"></td></tr><tr class="hyp"><td>Custo por lead pago, hipótese (R$)</td><td><input class="ci" type="number" min="0" step="any" data-k="cpl" data-s="0" value="25"></td><td><input class="ci" type="number" min="0" step="any" data-k="cpl" data-s="1" value="15"></td><td><input class="ci" type="number" min="0" step="any" data-k="cpl" data-s="2" value="10"></td></tr><tr class="hyp"><td>Leads orgânicos únicos, hipótese (nº)</td><td><input class="ci" type="number" min="0" step="any" data-k="org" data-s="0" value="150"></td><td><input class="ci" type="number" min="0" step="any" data-k="org" data-s="1" value="300"></td><td><input class="ci" type="number" min="0" step="any" data-k="org" data-s="2" value="500"></td></tr><tr class=""><td>Leads únicos da mídia paga (nº)</td><td data-k="paid" data-s="0"></td><td data-k="paid" data-s="1"></td><td data-k="paid" data-s="2"></td></tr><tr class="hyp"><td>Conversão de lead em pagante, hipótese (%)</td><td><input class="ci" type="number" min="0" step="any" data-k="conv" data-s="0" value="3"></td><td><input class="ci" type="number" min="0" step="any" data-k="conv" data-s="1" value="5"></td><td><input class="ci" type="number" min="0" step="any" data-k="conv" data-s="2" value="8"></td></tr><tr class="key"><td>Novos assinantes pagantes (nº)</td><td data-k="pag" data-s="0"></td><td data-k="pag" data-s="1"></td><td data-k="pag" data-s="2"></td></tr><tr class=""><td>Custo total por novo pagante (R$)</td><td data-k="cpp" data-s="0"></td><td data-k="cpp" data-s="1"></td><td data-k="cpp" data-s="2"></td></tr><tr class=""><td>Recebimentos das novas assinaturas (R$)</td><td data-k="rec" data-s="0"></td><td data-k="rec" data-s="1"></td><td data-k="rec" data-s="2"></td></tr><tr class=""><td>Margem de contribuição (R$)</td><td data-k="mar" data-s="0"></td><td data-k="mar" data-s="1"></td><td data-k="mar" data-s="2"></td></tr><tr class="key"><td>Resultado do lançamento (R$)</td><td data-k="res" data-s="0"></td><td data-k="res" data-s="1"></td><td data-k="res" data-s="2"></td></tr><tr class=""><td>Retorno sobre o investimento (%)</td><td data-k="roi" data-s="0"></td><td data-k="roi" data-s="1"></td><td data-k="roi" data-s="2"></td></tr><tr class=""><td>Pagantes para recuperar o investimento (nº)</td><td data-k="pb" data-s="0"></td><td data-k="pb" data-s="1"></td><td data-k="pb" data-s="2"></td></tr><tr class="key"><td>Prazo para recuperar o investimento, com renovação</td><td data-k="mes" data-s="0"></td><td data-k="mes" data-s="1"></td><td data-k="mes" data-s="2"></td></tr></table></div><p class="calchint">Os campos em azul são editáveis. Altere qualquer número e a tabela recalcula na hora.</p>
+    <ul class="note2">
+      <li><b>Investimento de referência de R$ 10.000 em anúncio</b> nos três cenários, só para dar noção de escala. Os honorários e o investimento completo do lançamento estão na seção Investimento. <b>Prazo com renovação</b>: depois dos 90 dias, os assinantes continuam pagando, descontado o cancelamento mensal informado acima.</li>
+      <li><b>Em azul, as hipóteses:</b> sem histórico do produto, custo por lead e conversão são estimativas iniciais da Zayvon. Os leads orgânicos dependem da audiência do @meu.custo. Todos serão substituídos pelos números reais após as duas primeiras semanas de captação.</li>
+      <li><b>Margem</b> = recebimentos menos taxas, impostos e custos variáveis. <b>Resultado</b> = margem menos investimento. <b>Retorno</b> = resultado ÷ investimento × 100. <b>Pagantes para recuperar</b> = investimento ÷ margem média por pagante na janela, arredondado para cima.</li>
+      <li><b>Leitura:</b> em assinatura mensal, o lançamento costuma se pagar depois dos 90 dias, com as renovações. O prazo de recuperação depende do preço do plano e do cancelamento, que a Prico precisa confirmar. A projeção será comparada ao resultado real em cada relatório.</li>
+    </ul>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <div class="center">
+      <span class="tag">Quem cuida do seu projeto</span>
+      <h2>A liderança por trás <span class="blue">da Zayvon.</span></h2>
+      <p>Dois sócios acompanhando de perto o lançamento do Canteiro.</p>
+    </div>
+    <div class="team">
+      <figure class="person"><img src="pedro-lucas.png?v=2" alt="Pedro Lucas"><div><small>Design &amp; Operações</small><b>Pedro Lucas</b></div></figure>
+      <figure class="person"><img src="maiky-miguel.png?v=2" alt="Maiky Miguel"><div><small>Marketing &amp; Expansão</small><b>Maiky Miguel</b></div></figure>
+    </div>
+  </div></section>
+
+  <section id="faq" class="wrap">
+    <div class="center">
+      <span class="tag">Perguntas frequentes</span>
+      <h2>Ficou <span class="blue">alguma dúvida?</span></h2>
+      
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Os números da projeção são garantidos?<i aria-hidden="true"></i></summary>
+        <p>Não. Preço do plano, cobranças e custos variáveis são hipóteses até a Prico confirmar. Custo por lead e conversão são hipóteses da Zayvon, sem histórico do produto, e serão trocados pelos números reais após as duas primeiras semanas de captação.</p>
+      </details>
+      <details>
+        <summary>O que muda se o lançamento for adiado?<i aria-hidden="true"></i></summary>
+        <p>A implantação não muda. A gestão pode seguir captando para a lista de espera ou ficar pausada por até 30 dias sem cobrança, retomando 4 semanas antes da nova data. O CRM continua ativo para guardar a lista de espera.</p>
+      </details>
+      <details>
+        <summary>De quem são os perfis, o site e os dados?<i aria-hidden="true"></i></summary>
+        <p>Da Prico. Tudo é criado em nome do grupo, com acesso administrativo ao site, aos perfis, às contas de anúncio, ao painel e à base de leads no CRM, que pode ser exportada quando quiserem.</p>
+      </details>
+      <details>
+        <summary>O lançamento do Precify está incluído?<i aria-hidden="true"></i></summary>
+        <p>Não. A página "Em breve" está incluída. O lançamento do Precify e outros canais ou conteúdos são cotados à parte.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="end wrap">
+    <h2>Vamos lançar o <span class="blue">Canteiro</span>?</h2>
+    <div class="ctas">
+      <a class="pill big wa" href="#">Aprovar proposta →</a>
+      <a class="pill big ghost-btn wa-chat" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>Conversar no WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<a class="wa-float wa-chat" href="#" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg><span>Fale com a Zayvon</span></a>
+
+<footer><div class="wrap"><img src="logo-zayvon.png" alt="Zayvon"><span>azayvon.com.br</span></div></footer>
+
+<script>
+(function(){
+  const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const money=n=>(n<0?'−':'')+'R$ '+br(Math.abs(Math.round(n)));
+  const g=id=>+document.getElementById(id).value||0;
+  const gi=(k,s)=>+document.querySelector('#proj input[data-k="'+k+'"][data-s="'+s+'"]').value||0;
+  function run(){
+    const preco=g('preco'), cob=g('cob'), cv=g('cv')/100, ch=g('churn')/100;
+    const mpp=preco*cob*(1-cv);
+    for(let s=0;s<3;s++){
+      const inv=gi('inv',s), cpl=gi('cpl',s), org=gi('org',s), conv=gi('conv',s);
+      const paid=cpl>0?Math.round(inv/cpl):0;
+      const pag=Math.round((paid+org)*conv/100);
+      const rec=pag*preco*cob, mar=rec*(1-cv), res=mar-inv;
+      let mes;
+      if(res>=0) mes='Dentro dos 90 dias';
+      else { let acc=res, ativos=pag, m=3; const mm=preco*(1-cv);
+        while(acc<0 && m<36){ ativos*=(1-ch); acc+=ativos*mm; m++; }
+        mes = acc>=0 ? 'Cerca de '+m+' meses' : 'Mais de 36 meses'; }
+      const v={paid:br(paid),pag:br(pag),cpp:pag?money(inv/pag):'—',rec:money(rec),mar:money(mar),res:money(res),roi:inv?(res<0?'−':'')+br(Math.abs(res/inv*100),1)+'%':'—',pb:mpp>0?br(Math.ceil(inv/mpp)):'—',mes:mes};
+      document.querySelectorAll('#proj td[data-s="'+s+'"]').forEach(td=>td.textContent=v[td.dataset.k]);
+    }
+  }
+  document.querySelectorAll('.calc input, #proj input').forEach(i=>i.addEventListener('input',run));
+  run();
+})();
+</script>
+<script>
+  // ?para=Nome&wa=55DDDNUMERO personalizam sem editar o arquivo
+  const q = new URLSearchParams(location.search);
+  const nome = (q.get('para') || 'Prico').split(' ')[0];
+
+  
+  const wa = (q.get('wa') || '5511978285513').replace(/\D/g, '');
+  document.querySelectorAll('.wa').forEach(a => a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Quero aprovar a proposta da Zayvon.'));
+  document.querySelectorAll('.wa-chat').forEach(a => { a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Vi a proposta da Zayvon e queria conversar.'); a.target = '_blank'; a.rel = 'noopener'; });
+  if (q.has('pdf')) {
+    document.querySelectorAll('details').forEach(d => d.open = true);
+    // PDF em página única e contínua, do tamanho da proposta
+    addEventListener('load', () => document.fonts.ready.then(() => {
+      const st = document.createElement('style');
+      st.textContent = '.end { padding-top:96px !important; padding-bottom:56px !important; } @page { size:1280px ' + (document.documentElement.scrollHeight - 120) + 'px; margin:0; }';
+      document.head.append(st);
+      document.documentElement.dataset.ready = '1';
+    }));
+  }
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>
