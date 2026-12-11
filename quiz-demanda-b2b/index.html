@@ -177,6 +177,16 @@ addEventListener("message", function(e){
   obrigado();
 });
 
+// Modo demonstração (?demo=1): botão fixo para recomeçar o quiz do zero, mesmo depois de descartado ou enviado.
+function reiniciar(){ liberar(); travado = false; inicio(); }
+if (params.has("demo")) {
+  const b = document.createElement("button");
+  b.textContent = "↻ Reiniciar quiz";
+  b.onclick = reiniciar;
+  b.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:99;background:#14213d;color:#fff;border:0;border-radius:99px;padding:12px 18px;font:600 14px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)";
+  document.body.appendChild(b);
+  liberar();
+}
 if (params.has("liberar")) liberar();
 bloqueado() ? descartado() : inicio();
 </script>
