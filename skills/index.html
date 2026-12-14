@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 skills do Claude + OpenBot para recuperar leads perdidos · Maiky Miguel · Zayvon</title>
+<meta name="description" content="Cinco skills prontas do Claude e o agente do OpenBot que monta a fila do dia para retomar leads parados. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#116BF8; --azul-medio:#052698; --azul-escuro:#031452; --ciano:#21BCEE;
+    --cinza:#5A6072; --cinza-claro:#878EA0; --fundo:#FFFFFF; --fundo-2:#F4F7FB;
+    --linha:#DCE3EB; --verde:#1F8A4C; --vermelho:#C8372D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--cinza);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro);line-height:1.15;margin:0}
+  h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:16px}
+  h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  p{margin:0 0 14px}
+  strong{color:var(--azul-escuro)}
+  .mark{background:linear-gradient(transparent 58%, rgba(33,188,238,.55) 58%);padding:0 2px}
+  .eyebrow{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+
+  /* capa (escura, com a logo) */
+  .capa{background:var(--azul-escuro);padding:40px 0 56px;border-bottom:4px solid var(--azul)}
+  .capa .logo{height:26px;display:block;margin-bottom:44px}
+  .capa .eyebrow{color:var(--ciano)}
+  .capa .mark{background:none;color:var(--ciano);padding:0}
+  .capa .promessa{font-size:20px;color:#C9D6EE;margin-top:18px;max-width:640px}
+  .tempo{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px}
+
+  section{padding:48px 0;border-bottom:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+  .passo{background:var(--fundo-2);border-radius:14px;padding:20px}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px "Instrument Sans",sans-serif;margin-bottom:10px}
+
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--azul-medio);background:var(--fundo-2);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+  .bloco{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .bloco p:last-child{margin:0}
+  ol.how,ul.how{margin:8px 0 0;padding-left:22px}
+  ol.how li,ul.how li{margin-bottom:8px}
+  .aviso{font-size:15px;color:var(--cinza-claro)}
+
+  .degrau{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-top:1px dashed var(--linha)}
+  .degrau:first-of-type{border-top:0}
+  .num{width:72px;height:72px;border-radius:16px;background:var(--azul-medio);color:#fff;display:grid;place-items:center;font:700 32px "Instrument Sans",sans-serif}
+  .degrau.ult .num{background:var(--azul)}
+
+  /* calculadora */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+  .calc label{font-size:14px;font-weight:600;color:var(--azul-medio)}
+  .calc input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;font:500 17px "Instrument Sans",sans-serif;color:var(--azul-escuro)}
+  .calc input:focus{outline:2px solid var(--azul);border-color:transparent}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--fundo-2);border-radius:14px;padding:16px}
+  .card .k{font-size:13px;color:var(--cinza-claro)}
+  .card .v{font:700 26px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+  .card.destaque{background:var(--azul)} .card.destaque .k{color:#D8E6FF} .card.destaque .v{color:#fff}
+  .leitura{margin-top:16px}
+
+  /* diagnóstico */
+  .perg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .perg input{margin-top:4px;width:20px;height:20px;accent-color:var(--azul);flex:none}
+  .perg:has(input:checked){background:var(--fundo-2);border-color:var(--azul)}
+  .nota{font:700 28px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl{overflow-x:auto}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+  th{color:var(--azul-medio);font-weight:600;background:var(--fundo-2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+  .prompt{border:1px solid var(--linha);border-radius:14px;padding:18px;margin:16px 0}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;background:var(--fundo-2);border-radius:10px;padding:14px;margin:10px 0 12px;font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(.93)} .btn.grande{font-size:17px;padding:14px 26px}
+
+  /* quem preparou */
+  .autor{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center}
+  .autor img{width:160px;height:160px;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block;border:4px solid var(--fundo-2)}
+  .autor .nome{font:700 24px "Instrument Sans",sans-serif;color:var(--azul-escuro);margin-bottom:2px}
+  .autor .cargo{color:var(--azul);font-weight:600;margin-bottom:12px}
+
+  .proximo{background:var(--azul-escuro);color:#fff;border-radius:18px;padding:32px;margin:48px 0}
+  .proximo h2{color:#fff}
+  .proximo p{color:#D2DDF2;margin:0}
+  .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+
+  footer{background:var(--azul-escuro);padding:32px 0 44px;font-size:14px;color:#9FB0D0}
+  footer img{height:22px;display:block;margin-bottom:14px}
+  @media (max-width:560px){.degrau{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:26px}.proximo{padding:24px}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:150px;height:150px}}
+
+  .fig{margin:18px 0;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#FBF7F0}
+  .fig img{width:100%;display:block}
+  .fig figcaption{padding:10px 16px;font-size:14px;color:var(--cinza);border-top:1px solid var(--linha);background:#fff}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trio .fig{margin:6px 0}
+  .bot{margin:10px 0;width:250px;border:1px solid var(--linha);border-radius:16px;overflow:hidden;background:#FBF7F0}.bot img{width:100%;display:block}
+  details summary{cursor:pointer;font-weight:700;color:var(--azul);margin:6px 0}
+  .btn.baixar{margin-left:8px}
+  .degrau>div:last-child{min-width:0}
+  .lista{padding-left:20px}.lista li{margin:6px 0}
+  .autor{grid-template-columns:280px 1fr;gap:36px;align-items:start}
+  .autor img{width:280px;height:auto;object-fit:contain;border-radius:18px;border:0;box-shadow:0 10px 28px rgba(3,20,82,.14)}
+  td input[type=number]{width:100%;min-width:90px;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font:500 15px "Instrument Sans",sans-serif;color:var(--azul-escuro);background:#fff}
+  @media (max-width:760px){.trio{grid-template-columns:1fr}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(280px,78%)}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="wrap">
+  <img class="logo" src="logo-branca.png" alt="Zayvon">
+  <div class="eyebrow">Material gratuito · Maiky Miguel</div>
+  <h1>5 skills do Claude + OpenBot para <span class="mark">recuperar leads perdidos</span></h1>
+  <p class="promessa">Uma skill para cada tipo de silêncio, o agente que monta a fila do dia e o passo a passo para começar hoje com dez leads.</p>
+  <span class="tempo">Leitura de 20 minutos · o primeiro teste leva menos de 1 hora</span>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2>O que significa cada parte do desenho</h2>
+  <figure class="fig"><img src="animacao.gif" alt="Claude e OpenBot no centro acordando cinco leads parados, um por um"><figcaption>Os bots são ilustração: cada um representa um grupo de leads parados.</figcaption></figure>
+  <div class="trio">
+    <figure class="fig"><img src="etapa-1-dormindo.png" alt="Cinco bots apagados"><figcaption><strong>1. Dormindo.</strong> O lead está no CRM ou na planilha e ninguém chama.</figcaption></figure>
+    <figure class="fig"><img src="etapa-2-acordando.png" alt="Um sinal saindo do centro"><figcaption><strong>2. O sinal sai.</strong> O OpenBot acha o lead, o Claude escreve a mensagem e você envia.</figcaption></figure>
+    <figure class="fig"><img src="etapa-3-acordados.png" alt="Cinco bots acordados"><figcaption><strong>3. Voltou.</strong> A pessoa respondeu. Nem todo lead volta, e tudo bem.</figcaption></figure>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>No desenho</th><th>Na sua empresa</th></tr>
+    <tr><td>Claude, no centro</td><td>A inteligência artificial que escreve a mensagem, seguindo a skill certa</td></tr>
+    <tr><td>OpenBot, no centro</td><td>Programa que roda no seu computador e organiza agentes. Ele monta a fila todo dia</td></tr>
+    <tr><td>Cada bot em volta</td><td>Um tipo de lead parado, com a sua própria skill</td></tr>
+    <tr><td>A bolinha que sai do centro</td><td>A mensagem daquele lead, que você revisa e envia</td></tr>
+    <tr><td>"voltou ✓"</td><td>A pessoa respondeu e a conversa segue</td></tr>
+  </table></div>
+  <div class="bloco"><p><strong>Skill</strong> é um arquivo com instruções que o Claude segue sempre que o assunto aparece. Você configura uma vez e não precisa explicar de novo. <strong>CRM</strong> é o sistema onde o seu time guarda os contatos e acompanha cada venda. Se você não tem, uma planilha serve.</p></div>
+</section>
+
+<section>
+  <div class="eyebrow">Antes das skills</div>
+  <h2>Monte a lista dos parados</h2>
+  <p>Exporte do CRM, ou anote numa planilha, quem parou de responder nos últimos 12 meses. Salve como <strong>leads-parados.csv</strong> com estas colunas:</p>
+  <div class="prompt"><span class="tag">Modelo de leads-parados.csv (as 2 linhas são exemplos inventados)</span><pre>nome;empresa;cargo;contato;situacao;valor_proposta;ultimo_contato;o_que_aconteceu;tentativas;proximo_contato
+Carla;Exemplo Indústria;Diretora;carla@exemplo.com;proposta enviada;18000;2026-11-26;perde tempo com lead ruim, sócio decide junto;0;
+Marcos;Exemplo Serviços;Dono;(11) 90000-0000;reunião feita;;2026-12-02;lead respondido só no dia seguinte;0;</pre><button class="btn copiar" type="button">Copiar modelo</button></div>
+  <p class="aviso">Use só contatos que já falaram com a sua empresa ou autorizaram o contato. Quem pediu para não ser chamado fica marcado e não volta para a fila.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Instalação</div>
+  <h2>Como colocar as skills para funcionar</h2>
+  <div class="tbl"><table>
+    <tr><th>Onde você usa</th><th>O que fazer</th></tr>
+    <tr><td>Claude Code e OpenBot</td><td>Crie uma pasta só para isso, por exemplo <strong>resgate</strong>. Dentro dela, crie <strong>.claude/skills/nome-da-skill/SKILL.md</strong> para cada uma das 5. No OpenBot, aponte o agente para essa pasta</td></tr>
+    <tr><td>Só o Claude, no navegador</td><td>Crie um projeto e cole o texto das 5 skills nas instruções. Funciona, sem a fila automática</td></tr>
+  </table></div>
+  <div class="prompt"><span class="tag">Atalho: peça ao Claude Code para criar as pastas</span><pre>Vou te mandar 5 textos, um por vez. Cada um começa com "---" e tem um campo "name". Para cada texto, crie o arquivo .claude/skills/&lt;name&gt;/SKILL.md dentro desta pasta, com o texto exatamente como eu mandar. No fim, liste os 5 arquivos criados. Não mexa em nada fora desta pasta.</pre><button class="btn copiar" type="button">Copiar comando</button></div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow">As 5 skills</div>
+  <h2>Uma para cada tipo de silêncio</h2>
+  <p>Antes de usar, preencha o trecho <strong>Meu negócio</strong>, no fim de cada arquivo.</p>
+  
+    <div class="degrau" id="skill-1">
+      <div class="num">1</div>
+      <div>
+        <h3>Skill 1 · Sumiu depois da proposta</h3>
+        <figure class="bot"><img src="bot-1.png" alt="Bot do OpenBot com o rótulo Pós-proposta"></figure>
+        <div class="tbl"><table>
+          <tr><th>Quando usar</th><td>A pessoa recebeu o preço e parou de responder.</td></tr>
+          <tr><th>O que ela precisa de você</th><td>O que foi proposto, o valor, a data do envio, o que a pessoa disse sobre o problema e quem decide.</td></tr>
+          <tr><th>Erro que ela evita</th><td>Oferecer desconto antes de saber o que travou.</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Arquivo resgate-pos-proposta/SKILL.md</span>
+          <details><summary>Ver a skill completa</summary><pre>---
+name: resgate-pos-proposta
+description: Escreve a mensagem para retomar um lead parado na situação "Sumiu depois da proposta". Use quando eu pedir para resgatar ou retomar esse tipo de lead.
+---
+
+# Resgate: Sumiu depois da proposta
+
+Você ajuda a retomar um lead de empresa (B2B) nesta situação: A pessoa recebeu o preço e parou de responder.
+
+## O que você precisa de mim
+O que foi proposto, o valor, a data do envio, o que a pessoa disse sobre o problema e quem decide.
+
+## Como pensar
+Quem some depois do preço geralmente travou em um destes pontos: valor, prioridade, decisão de outra pessoa ou dúvida sobre o resultado. Descubra pelo histórico qual é o mais provável e toque só nele.
+
+## Passos
+1. Retome o problema que a pessoa contou, com as palavras dela.
+2. Ofereça uma ajuda para a dúvida provável (dividir em etapas, explicar um ponto, conversar com quem decide junto).
+3. Termine com uma pergunta fácil, que aceite "não" como resposta.
+
+## Erro a evitar
+Oferecer desconto antes de saber o que travou.
+
+## Regras que valem sempre
+1. Antes de escrever, leia o histórico que eu passar. Se faltar o histórico, pergunte o que aconteceu.
+2. Mensagem curta: no máximo 3 frases, com uma única pergunta no fim.
+3. Entregue algo útil (uma resposta, um exemplo, um caminho). Nunca cobre resposta.
+4. Proibido: "conseguiu ver?", "só passando para saber", urgência falsa e elogio vazio.
+5. Nunca invente preço, desconto, prazo, caso de cliente, número ou link. Use só o que eu passar.
+6. Se a pessoa já pediu para não ser chamada, não escreva. Marque "não chamar".
+7. Você só escreve. Quem envia sou eu.
+
+## Formato da resposta
+Lead: nome, empresa e cargo
+Situação: em 1 linha
+Mensagem: pronta para copiar
+Por que assim: em 1 linha
+Se não responder: o que fazer e em que dia
+Atenção: o que eu preciso conferir antes de enviar
+
+## Meu negócio (preencha uma vez)
+O que vendo: [2 FRASES]
+Para quem: [TIPO DE EMPRESA E CARGO]
+Meu tom: [EX.: curto, direto, informal]
+Meu nome: [SEU NOME]</pre></details>
+          <button class="btn copiar" type="button">Copiar skill</button>
+          <button class="btn baixar" type="button" data-nome="resgate-pos-proposta">Baixar arquivo</button>
+        </div>
+        <div class="bloco"><p><strong>Exemplo (valores e nomes inventados).</strong><br><em>Você conta:</em> Proposta enviada há 18 dias. Ela disse que o time perde tempo com lead ruim. O sócio também decide.<br><em>A skill devolve:</em> “Oi, Carla. Você comentou que o time estava perdendo tempo com lead que não compra. Separei um resumo de uma página da proposta, pensando em quem decide junto com você. Ajuda se eu mandar, ou o assunto saiu da prioridade agora?”</p></div>
+      </div>
+    </div>
+    <div class="degrau" id="skill-2">
+      <div class="num">2</div>
+      <div>
+        <h3>Skill 2 · Esfriou depois da reunião</h3>
+        <figure class="bot"><img src="bot-2.png" alt="Bot do OpenBot com o rótulo Pós-reunião"></figure>
+        <div class="tbl"><table>
+          <tr><th>Quando usar</th><td>A conversa foi boa, havia interesse, e depois veio o silêncio.</td></tr>
+          <tr><th>O que ela precisa de você</th><td>O que foi falado, o que ficou combinado, quem ficou de fazer o quê e a data.</td></tr>
+          <tr><th>Erro que ela evita</th><td>Mandar um resumo enorme da reunião, que ninguém lê.</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Arquivo resgate-pos-reuniao/SKILL.md</span>
+          <details><summary>Ver a skill completa</summary><pre>---
+name: resgate-pos-reuniao
+description: Escreve a mensagem para retomar um lead parado na situação "Esfriou depois da reunião". Use quando eu pedir para resgatar ou retomar esse tipo de lead.
+---
+
+# Resgate: Esfriou depois da reunião
+
+Você ajuda a retomar um lead de empresa (B2B) nesta situação: A conversa foi boa, havia interesse, e depois veio o silêncio.
+
+## O que você precisa de mim
+O que foi falado, o que ficou combinado, quem ficou de fazer o quê e a data.
+
+## Como pensar
+O interesse existia. O que faltou foi um próximo passo claro. Devolva um combinado concreto, pequeno e fácil.
+
+## Passos
+1. Cite um ponto específico que a pessoa levantou na reunião.
+2. Entregue o que ficou prometido. Se nada ficou prometido, ofereça uma coisa útil sobre aquele ponto.
+3. Proponha um próximo passo de até 20 minutos, com uma pergunta.
+
+## Erro a evitar
+Mandar um resumo enorme da reunião, que ninguém lê.
+
+## Regras que valem sempre
+1. Antes de escrever, leia o histórico que eu passar. Se faltar o histórico, pergunte o que aconteceu.
+2. Mensagem curta: no máximo 3 frases, com uma única pergunta no fim.
+3. Entregue algo útil (uma resposta, um exemplo, um caminho). Nunca cobre resposta.
+4. Proibido: "conseguiu ver?", "só passando para saber", urgência falsa e elogio vazio.
+5. Nunca invente preço, desconto, prazo, caso de cliente, número ou link. Use só o que eu passar.
+6. Se a pessoa já pediu para não ser chamada, não escreva. Marque "não chamar".
+7. Você só escreve. Quem envia sou eu.
+
+## Formato da resposta
+Lead: nome, empresa e cargo
+Situação: em 1 linha
+Mensagem: pronta para copiar
+Por que assim: em 1 linha
+Se não responder: o que fazer e em que dia
+Atenção: o que eu preciso conferir antes de enviar
+
+## Meu negócio (preencha uma vez)
+O que vendo: [2 FRASES]
+Para quem: [TIPO DE EMPRESA E CARGO]
+Meu tom: [EX.: curto, direto, informal]
+Meu nome: [SEU NOME]</pre></details>
+          <button class="btn copiar" type="button">Copiar skill</button>
+          <button class="btn baixar" type="button" data-nome="resgate-pos-reuniao">Baixar arquivo</button>
+        </div>
+        <div class="bloco"><p><strong>Exemplo (valores e nomes inventados).</strong><br><em>Você conta:</em> Reunião há 12 dias. Ele disse que os vendedores respondem o lead no dia seguinte. Ficamos de mandar um exemplo de rotina.<br><em>A skill devolve:</em> “Oi, Marcos. Na nossa conversa você falou que o lead costuma ser respondido só no dia seguinte. Montei um exemplo de rotina para responder no mesmo dia. Quer que eu mande, ou prefere olhar junto em 20 minutos?”</p></div>
+      </div>
+    </div>
+    <div class="degrau" id="skill-3">
+      <div class="num">3</div>
+      <div>
+        <h3>Skill 3 · Disse "vou pensar"</h3>
+        <figure class="bot"><img src="bot-3.png" alt="Bot do OpenBot com o rótulo Vou pensar"></figure>
+        <div class="tbl"><table>
+          <tr><th>Quando usar</th><td>A pessoa pediu tempo ("vou ver e te falo") e não voltou.</td></tr>
+          <tr><th>O que ela precisa de você</th><td>Quando pediu tempo, o motivo que deu, o prazo que citou e o que ainda estava em dúvida.</td></tr>
+          <tr><th>Erro que ela evita</th><td>Perguntar "já pensou?".</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Arquivo resgate-vou-pensar/SKILL.md</span>
+          <details><summary>Ver a skill completa</summary><pre>---
+name: resgate-vou-pensar
+description: Escreve a mensagem para retomar um lead parado na situação "Disse "vou pensar"". Use quando eu pedir para resgatar ou retomar esse tipo de lead.
+---
+
+# Resgate: Disse "vou pensar"
+
+Você ajuda a retomar um lead de empresa (B2B) nesta situação: A pessoa pediu tempo ("vou ver e te falo") e não voltou.
+
+## O que você precisa de mim
+Quando pediu tempo, o motivo que deu, o prazo que citou e o que ainda estava em dúvida.
+
+## Como pensar
+"Vou pensar" quase sempre esconde uma dúvida que a pessoa não quis dizer. Facilite para ela dizer qual é, ou dizer que não é agora.
+
+## Passos
+1. Lembre o motivo da conversa em 1 frase.
+2. Ofereça 2 ou 3 opções de dúvida, para a pessoa só escolher.
+3. Deixe claro que "agora não" é uma resposta aceita, e pergunte quando retomar.
+
+## Erro a evitar
+Perguntar "já pensou?".
+
+## Regras que valem sempre
+1. Antes de escrever, leia o histórico que eu passar. Se faltar o histórico, pergunte o que aconteceu.
+2. Mensagem curta: no máximo 3 frases, com uma única pergunta no fim.
+3. Entregue algo útil (uma resposta, um exemplo, um caminho). Nunca cobre resposta.
+4. Proibido: "conseguiu ver?", "só passando para saber", urgência falsa e elogio vazio.
+5. Nunca invente preço, desconto, prazo, caso de cliente, número ou link. Use só o que eu passar.
+6. Se a pessoa já pediu para não ser chamada, não escreva. Marque "não chamar".
+7. Você só escreve. Quem envia sou eu.
+
+## Formato da resposta
+Lead: nome, empresa e cargo
+Situação: em 1 linha
+Mensagem: pronta para copiar
+Por que assim: em 1 linha
+Se não responder: o que fazer e em que dia
+Atenção: o que eu preciso conferir antes de enviar
+
+## Meu negócio (preencha uma vez)
+O que vendo: [2 FRASES]
+Para quem: [TIPO DE EMPRESA E CARGO]
+Meu tom: [EX.: curto, direto, informal]
+Meu nome: [SEU NOME]</pre></details>
+          <button class="btn copiar" type="button">Copiar skill</button>
+          <button class="btn baixar" type="button" data-nome="resgate-vou-pensar">Baixar arquivo</button>
+        </div>
+        <div class="bloco"><p><strong>Exemplo (valores e nomes inventados).</strong><br><em>Você conta:</em> Pediu uma semana há 25 dias. Estava em dúvida se o time daria conta de usar.<br><em>A skill devolve:</em> “Oi, Renata. Quando a gente conversou, ficou a dúvida se o time daria conta de usar no dia a dia. O que pesa mais hoje: o tempo para aprender, o investimento ou o momento? Se for o momento, me diga o mês e eu volto só lá.”</p></div>
+      </div>
+    </div>
+    <div class="degrau" id="skill-4">
+      <div class="num">4</div>
+      <div>
+        <h3>Skill 4 · Nunca respondeu</h3>
+        <figure class="bot"><img src="bot-4.png" alt="Bot do OpenBot com o rótulo Nunca respondeu"></figure>
+        <div class="tbl"><table>
+          <tr><th>Quando usar</th><td>A pessoa preencheu o formulário ou pediu material e nunca respondeu o primeiro contato.</td></tr>
+          <tr><th>O que ela precisa de você</th><td>O que a pessoa pediu ou preencheu, quando, de onde veio e a mensagem que já foi enviada.</td></tr>
+          <tr><th>Erro que ela evita</th><td>Repetir a mesma mensagem, esperando outro resultado.</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Arquivo resgate-nunca-respondeu/SKILL.md</span>
+          <details><summary>Ver a skill completa</summary><pre>---
+name: resgate-nunca-respondeu
+description: Escreve a mensagem para retomar um lead parado na situação "Nunca respondeu". Use quando eu pedir para resgatar ou retomar esse tipo de lead.
+---
+
+# Resgate: Nunca respondeu
+
+Você ajuda a retomar um lead de empresa (B2B) nesta situação: A pessoa preencheu o formulário ou pediu material e nunca respondeu o primeiro contato.
+
+## O que você precisa de mim
+O que a pessoa pediu ou preencheu, quando, de onde veio e a mensagem que já foi enviada.
+
+## Como pensar
+A primeira mensagem não deu motivo para responder. Troque o ângulo: fale do que a pessoa pediu, não de você.
+
+## Passos
+1. Lembre de onde ela veio (o material, o anúncio ou o formulário).
+2. Entregue uma dica curta ligada àquele assunto, útil mesmo que ela não responda.
+3. Faça uma pergunta de resposta em uma palavra.
+4. Se já foram 3 tentativas, escreva a mensagem de despedida, educada, e marque "encerrado".
+
+## Erro a evitar
+Repetir a mesma mensagem, esperando outro resultado.
+
+## Regras que valem sempre
+1. Antes de escrever, leia o histórico que eu passar. Se faltar o histórico, pergunte o que aconteceu.
+2. Mensagem curta: no máximo 3 frases, com uma única pergunta no fim.
+3. Entregue algo útil (uma resposta, um exemplo, um caminho). Nunca cobre resposta.
+4. Proibido: "conseguiu ver?", "só passando para saber", urgência falsa e elogio vazio.
+5. Nunca invente preço, desconto, prazo, caso de cliente, número ou link. Use só o que eu passar.
+6. Se a pessoa já pediu para não ser chamada, não escreva. Marque "não chamar".
+7. Você só escreve. Quem envia sou eu.
+
+## Formato da resposta
+Lead: nome, empresa e cargo
+Situação: em 1 linha
+Mensagem: pronta para copiar
+Por que assim: em 1 linha
+Se não responder: o que fazer e em que dia
+Atenção: o que eu preciso conferir antes de enviar
+
+## Meu negócio (preencha uma vez)
+O que vendo: [2 FRASES]
+Para quem: [TIPO DE EMPRESA E CARGO]
+Meu tom: [EX.: curto, direto, informal]
+Meu nome: [SEU NOME]</pre></details>
+          <button class="btn copiar" type="button">Copiar skill</button>
+          <button class="btn baixar" type="button" data-nome="resgate-nunca-respondeu">Baixar arquivo</button>
+        </div>
+        <div class="bloco"><p><strong>Exemplo (valores e nomes inventados).</strong><br><em>Você conta:</em> Baixou o material de formulário há 30 dias. Recebeu só "Oi, tudo bem?".<br><em>A skill devolve:</em> “Oi, Paulo. Você baixou o material sobre formulário. Um teste rápido: ligue para os 5 últimos leads e veja quantos decidem a compra. Hoje quem filtra isso aí é o formulário ou o vendedor?”</p></div>
+      </div>
+    </div>
+    <div class="degrau" id="skill-5">
+      <div class="num">5</div>
+      <div>
+        <h3>Skill 5 · Cliente antigo parado</h3>
+        <figure class="bot"><img src="bot-5.png" alt="Bot do OpenBot com o rótulo Cliente antigo"></figure>
+        <div class="tbl"><table>
+          <tr><th>Quando usar</th><td>A pessoa já comprou e não compra ou não fala com você há meses.</td></tr>
+          <tr><th>O que ela precisa de você</th><td>O que comprou, quando, como foi a entrega, o motivo da parada (se houver) e o que mudou desde então.</td></tr>
+          <tr><th>Erro que ela evita</th><td>Aparecer só para vender, como se nada tivesse acontecido.</td></tr>
+        </table></div>
+        <div class="prompt">
+          <span class="tag">Arquivo resgate-cliente-antigo/SKILL.md</span>
+          <details><summary>Ver a skill completa</summary><pre>---
+name: resgate-cliente-antigo
+description: Escreve a mensagem para retomar um lead parado na situação "Cliente antigo parado". Use quando eu pedir para resgatar ou retomar esse tipo de lead.
+---
+
+# Resgate: Cliente antigo parado
+
+Você ajuda a retomar um lead de empresa (B2B) nesta situação: A pessoa já comprou e não compra ou não fala com você há meses.
+
+## O que você precisa de mim
+O que comprou, quando, como foi a entrega, o motivo da parada (se houver) e o que mudou desde então.
+
+## Como pensar
+Cliente antigo já confiou uma vez. Comece pelo resultado dele, não pela sua oferta. Se a saída foi ruim, reconheça antes de qualquer proposta.
+
+## Passos
+1. Lembre o que vocês fizeram juntos, sem inventar resultado.
+2. Traga uma novidade que só interessa a quem já passou por aquilo.
+3. Pergunte como está hoje aquele problema.
+
+## Erro a evitar
+Aparecer só para vender, como se nada tivesse acontecido.
+
+## Regras que valem sempre
+1. Antes de escrever, leia o histórico que eu passar. Se faltar o histórico, pergunte o que aconteceu.
+2. Mensagem curta: no máximo 3 frases, com uma única pergunta no fim.
+3. Entregue algo útil (uma resposta, um exemplo, um caminho). Nunca cobre resposta.
+4. Proibido: "conseguiu ver?", "só passando para saber", urgência falsa e elogio vazio.
+5. Nunca invente preço, desconto, prazo, caso de cliente, número ou link. Use só o que eu passar.
+6. Se a pessoa já pediu para não ser chamada, não escreva. Marque "não chamar".
+7. Você só escreve. Quem envia sou eu.
+
+## Formato da resposta
+Lead: nome, empresa e cargo
+Situação: em 1 linha
+Mensagem: pronta para copiar
+Por que assim: em 1 linha
+Se não responder: o que fazer e em que dia
+Atenção: o que eu preciso conferir antes de enviar
+
+## Meu negócio (preencha uma vez)
+O que vendo: [2 FRASES]
+Para quem: [TIPO DE EMPRESA E CARGO]
+Meu tom: [EX.: curto, direto, informal]
+Meu nome: [SEU NOME]</pre></details>
+          <button class="btn copiar" type="button">Copiar skill</button>
+          <button class="btn baixar" type="button" data-nome="resgate-cliente-antigo">Baixar arquivo</button>
+        </div>
+        <div class="bloco"><p><strong>Exemplo (valores e nomes inventados).</strong><br><em>Você conta:</em> Fez um projeto de anúncios há 9 meses. Parou por corte de verba. Entrega foi boa.<br><em>A skill devolve:</em> “Oi, Sérgio. Lembrei do projeto de anúncios que fizemos no começo do ano. De lá para cá mudou bastante a forma de avisar o anúncio sobre quem comprou. Como está a chegada de clientes aí hoje?”</p></div>
+      </div>
+    </div>
+</section>
+
+<section>
+  <div class="eyebrow">A rotina</div>
+  <h2>O agente do OpenBot que monta a fila do dia</h2>
+  <p>Crie um agente no OpenBot, aponte para a pasta <strong>resgate</strong> e cole o comando. Rode na mão nos primeiros dias, antes de agendar.</p>
+  <div class="prompt"><span class="tag">Comando da fila da manhã</span><pre>Você cuida da fila de resgate de leads da minha empresa. Todo dia útil, às 8h:
+
+1. Leia o arquivo leads-parados.csv desta pasta (ou o meu CRM, se ele estiver ligado só para leitura).
+2. Tire da lista quem está como "não chamar", quem já fechou e quem foi chamado há menos de 4 dias.
+3. Classifique cada lead em uma das 5 situações e use a skill correspondente:
+   - recebeu proposta e sumiu: resgate-pos-proposta
+   - fez reunião e esfriou: resgate-pos-reuniao
+   - pediu tempo e não voltou: resgate-vou-pensar
+   - nunca respondeu: resgate-nunca-respondeu
+   - já comprou e está parado: resgate-cliente-antigo
+   Se não der para saber a situação, coloque em "conferir" e não escreva mensagem.
+4. Ordene pelo valor da proposta, do maior para o menor. Sem valor, ordene pelo contato mais recente.
+5. Separe os 10 primeiros e escreva a mensagem de cada um com a skill.
+6. Salve tudo em fila-AAAA-MM-DD.md, com: posição, lead, situação, valor, mensagem e o que conferir.
+7. Me mande um resumo: quantos parados, quantos entraram na fila, quanto em propostas e quantos ficaram em "conferir".
+
+Regras: NÃO envie mensagem, não apague nada, não altere o CRM e não mexa fora desta pasta. Não invente informação: campo vazio fica vazio. Se algo der erro, pare e me avise.</pre><button class="btn copiar" type="button">Copiar comando</button></div>
+  <p class="aviso"><strong>Cuidado:</strong> agentes no OpenBot podem executar ações no computador sem pedir confirmação. Use uma pasta separada, sem senhas, ligue o CRM só para leitura e confira o que o agente fez.</p>
+  <h3>Depois de enviar, devolva o resultado</h3>
+  <div class="prompt"><span class="tag">Comando de fim de dia</span><pre>Terminei a fila de hoje. Vou te contar o que aconteceu com cada lead: respondeu, marcou reunião, fechou, pediu para não chamar ou não respondeu.
+1. Atualize o arquivo leads-parados.csv com a situação, a data de hoje e a próxima data de contato (dia 4, depois dia 10; depois da terceira tentativa, "encerrado").
+2. Me mostre os totais da semana: chamados, responderam, reuniões e vendas, por situação.
+3. Diga qual situação está respondendo melhor e uma mudança para testar na que está pior.
+Antes de gravar, me mostre o que vai mudar e espere o meu "pode".</pre><button class="btn copiar" type="button">Copiar comando</button></div>
+</section>
+
+<section>
+  <div class="eyebrow">Ritmo</div>
+  <h2>Quantas vezes chamar</h2>
+  <div class="tbl"><table>
+    <tr><th>Tentativa</th><th>Quando</th><th>O que vai na mensagem</th></tr>
+    <tr><td>1</td><td>Hoje</td><td>Retoma o problema da pessoa e oferece uma ajuda</td></tr>
+    <tr><td>2</td><td>4 dias depois</td><td>Outro ângulo: uma dica ou um exemplo</td></tr>
+    <tr><td>3</td><td>10 dias depois</td><td>Despedida educada, com a porta aberta</td></tr>
+    <tr><td>Depois</td><td>Só se a pessoa voltar</td><td>Marque "encerrado"</td></tr>
+  </table></div>
+  <h3>Antes de apertar enviar, confira</h3>
+  <ul class="lista">
+    <li>O nome e a empresa estão certos.</li>
+    <li>O que a mensagem diz que aconteceu aconteceu mesmo.</li>
+    <li>Não há preço, desconto ou prazo que você não autorizou.</li>
+    <li>Há uma pergunta só, fácil de responder.</li>
+    <li>Você mandaria essa mensagem para alguém que conhece.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Medida</div>
+  <h2>Quanto o resgate está trazendo</h2>
+  <p>Preencha no fim da semana.</p>
+  <div class="tbl"><table id="calc">
+    <tr><th>Número</th><th>Semana</th></tr>
+    <tr><td>Leads chamados</td><td><input type="number" min="0" value="0"></td></tr>
+    <tr><td>Responderam</td><td><input type="number" min="0" value="0"></td></tr>
+    <tr><td>Reuniões marcadas</td><td><input type="number" min="0" value="0"></td></tr>
+    <tr><td>Vendas</td><td><input type="number" min="0" value="0"></td></tr>
+    <tr><td>Valor médio de uma venda (R$)</td><td><input type="number" min="0" value="0"></td></tr>
+  </table></div>
+  <div class="bloco"><p id="leitura"></p></div>
+  <div class="tbl"><table>
+    <tr><th>Se estiver baixo</th><th>Olhe primeiro</th></tr>
+    <tr><td>Respostas</td><td>A mensagem está curta? Traz algo útil? A situação foi classificada certo?</td></tr>
+    <tr><td>Reuniões</td><td>O próximo passo proposto é pequeno e claro?</td></tr>
+    <tr><td>Vendas</td><td>Quem está na reunião decide a compra?</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Primeiro dia</div>
+  <h2>Comece com dez leads</h2>
+  <ul class="lista">
+    <li>Separe 10 leads parados, 2 de cada situação.</li>
+    <li>Instale as 5 skills e preencha o trecho do seu negócio.</li>
+    <li>Peça a mensagem de cada um e compare com a que você escreveria.</li>
+    <li>Ajuste o tom no arquivo da skill, não na mensagem.</li>
+    <li>Envie, anote o resultado e só depois ligue a fila automática.</li>
+  </ul>
+  <p class="aviso">Este material não promete resultado. O que volta depende da sua base, da oferta e do tempo que passou. Peça e guarde só os dados necessários e respeite quem não quer contato.</p>
+</section>
+
+<section id="autor">
+  <div class="eyebrow">Quem preparou este material</div>
+  <div class="autor">
+    <img src="foto-maiky.png" alt="Maiky Miguel">
+    <div>
+      <div class="nome">Maiky Miguel</div>
+      <div class="cargo">Zayvon Assessoria</div>
+      <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
+      <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
+      <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial.</p>
+    </div>
+  </div>
+</section>
+
+<div class="proximo">
+  <h2>O próximo passo</h2>
+  <p>Se quiser montar essa rotina na sua empresa junto comigo, é só pedir uma conversa.</p>
+  <p style="margin-top:20px"><a class="btn grande" href="https://cal.com/maiky-miguel-rh5mjb/40min?overlayCalendar=true" target="_blank" rel="noopener">Pedir uma conversa</a></p>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <img src="logo-branca.png" alt="Zayvon">
+  <span>Maiky Miguel · Zayvon Assessoria</span>
+  <p style="margin-top:12px">Material gratuito. Este material não promete resultado. Claude e OpenBot são marcas de seus respectivos donos.</p>
+</div></footer>
+<script>
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const pre = b.parentElement.querySelector('pre');
+    const label = b.textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = label, 1800); };
+    const manual = () => { const d = pre.closest('details'); if (d) d.open = true; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: aperte Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(ok).catch(manual); else manual();
+  }));
+  document.querySelectorAll('.baixar').forEach(b => b.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([b.parentElement.querySelector('pre').textContent], { type: 'text/markdown' }));
+    a.download = b.dataset.nome + '-SKILL.md'; a.click(); URL.revokeObjectURL(a.href);
+  }));
+//CALC_INICIO
+  function leitura(v) {
+    const [ch, resp, reu, ven, ticket] = v.map(x => Math.max(0, Number(x) || 0));
+    if (!ch) return 'Preencha os números da semana.';
+    if (resp > ch || reu > ch || ven > ch) return 'Confira os números: há mais resultados do que leads chamados.';
+    const pct = x => (x / ch * 100).toFixed(1).replace('.', ',') + '%';
+    let t = 'Responderam ' + pct(resp) + ', viraram reunião ' + pct(reu) + ' e compraram ' + pct(ven) + ' dos leads chamados.';
+    if (ven && ticket) t += ' Vendas recuperadas na semana: R$ ' + (ven * ticket).toLocaleString('pt-BR') + '.';
+    return t;
+  }
+//CALC_FIM
+  (function () {
+    const campos = [...document.querySelectorAll('#calc input')];
+    const atualizar = () => { document.getElementById('leitura').textContent = leitura(campos.map(c => c.value)); };
+    campos.forEach(c => c.addEventListener('input', atualizar)); atualizar();
+  })();
+</script>
+</body>
+</html>
