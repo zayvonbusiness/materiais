@@ -104,6 +104,13 @@
   .fluxo .f.ok{background:var(--azul);color:#fff;border-color:var(--azul)}
   .fluxo .f.no{background:#fff;color:var(--cinza);border-style:dashed}
   .fluxo .s{color:var(--azul);font-weight:700}
+  /* fotos */
+  .topo{display:grid;grid-template-columns:1fr 250px;gap:32px;align-items:center}
+  .topo-foto{width:250px;height:250px;object-fit:cover;border-radius:12px;display:block}
+  .painel{display:block;width:100%;max-width:520px;margin:18px auto 0;border:1px solid var(--linha);border-radius:12px}
+  .autor{grid-template-columns:220px 1fr}
+  .autor img{width:220px;height:220px;border-radius:10px;object-position:50% 50%}
+  @media (max-width:640px){.topo{grid-template-columns:1fr}.topo-foto{width:100%;height:auto;aspect-ratio:1/1}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:220px;height:220px}}
   /* impressão (PDF A4) */
   @page{size:A4;margin:12mm 12mm}
   @media print{
@@ -136,10 +143,15 @@
 <header class="capa">
   <div class="wrap">
     <img class="logo" src="logo-branca.png" alt="Zayvon">
+    <div class="topo">
+    <div>
     <div class="eyebrow">Material gratuito · Maiky Miguel</div>
     <h1>Como montar um funil que separa lead <span class="mark">bom</span> de lead <span class="mark">ruim</span> sozinho</h1>
     <p class="promessa">Em 10 minutos você entende como montar um formulário que filtra os leads dos seus anúncios antes de eles chegarem ao time comercial.</p>
     <span class="tempo">Leitura de 10 minutos · teste na mesma semana</span>
+    </div>
+    <img class="topo-foto" src="maiky-notebook.jpg" alt="Maiky Miguel trabalhando no notebook">
+    </div>
   </div>
 </header>
 
@@ -167,6 +179,12 @@
       <div class="f ok">Chamar agora: vai para o comercial</div>
       <div class="f no">Resposta educada: sai da fila</div>
     </div>
+  </section>
+
+  <section id="painel">
+    <div class="eyebrow">Veja funcionando</div>
+    <h2>O agente dá a nota e monta a fila do vendedor</h2>
+    <img class="painel" src="painel-leads.gif" alt="Animação de um painel em que 6 leads recebem nota e são separados em chamar agora, olhar antes e resposta educada">
   </section>
 
   <section id="passos">
@@ -305,7 +323,7 @@ Nota: [soma] de 12. Ligar o quanto antes, de preferência no mesmo dia.</pre>
       <tr><td>Prazo</td><td>Em 1 a 3 meses</td><td class="n">1</td></tr>
       <tr><td>Verba</td><td>Estou levantando</td><td class="n">1</td></tr>
       <tr><td>Quem decide</td><td>Eu e mais alguém</td><td class="n">1</td></tr>
-      <tr><td><strong>Total</strong></td><td><strong>Qualificado</strong></td><td class="n"><strong>9 de 12</strong></td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>Chamar agora</strong></td><td class="n"><strong>9 de 12</strong></td></tr>
     </table></div>
     <p class="aviso">Resultado: o aviso vai direto para o comercial.</p>
   </section>
@@ -313,7 +331,7 @@ Nota: [soma] de 12. Ligar o quanto antes, de preferência no mesmo dia.</pre>
   <section id="autor">
     <div class="eyebrow">Quem preparou este material</div>
     <div class="autor">
-      <img src="foto-maiky.png" alt="Maiky Miguel">
+      <img src="maiky-quadrada.jpg" alt="Maiky Miguel">
       <div>
         <div class="nome">Maiky Miguel</div>
         <div class="cargo">Zayvon Assessoria</div>
