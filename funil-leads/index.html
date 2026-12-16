@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como montar um funil que separa lead bom de lead ruim sozinho · Maiky Miguel · Zayvon</title>
-<meta name="description" content="Passo a passo com as perguntas prontas e o comando de IA para filtrar os leads dos anúncios antes de chegarem ao time comercial. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="description" content="Agente de IA e perguntas prontas para filtrar os leads dos anúncios antes de chegarem ao time comercial. Por Maiky Miguel, Zayvon Assessoria.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,8 +149,8 @@
     <h2>Como usar em 3 passos</h2>
     <div class="passos">
       <div class="passo"><h3>Leia o passo a passo</h3><p>São 6 passos curtos. Em 5 minutos você tem o desenho do funil.</p></div>
-      <div class="passo"><h3>Copie as perguntas e o comando</h3><p>As perguntas do formulário e o comando da IA já estão prontos abaixo.</p></div>
-      <div class="passo"><h3>Teste com leads antigos</h3><p>Antes de ligar nos anúncios, rode o comando com 10 leads que você já tem.</p></div>
+      <div class="passo"><h3>Copie as perguntas e o agente</h3><p>As perguntas do formulário e o agente de IA já estão prontos abaixo. Cole o agente no Claude.</p></div>
+      <div class="passo"><h3>Teste com leads antigos</h3><p>Antes de ligar nos anúncios, rode o agente com 10 leads que você já tem.</p></div>
     </div>
   </section>
 
@@ -164,8 +164,8 @@
       <div class="f">Anúncios</div><div class="s">→</div>
       <div class="f">Formulário inteligente</div><div class="s">→</div>
       <div class="f">IA lê cada resposta</div><div class="s">→</div>
-      <div class="f ok">Qualificado: vai para o comercial</div>
-      <div class="f no">Desqualificado: resposta educada</div>
+      <div class="f ok">Chamar agora: vai para o comercial</div>
+      <div class="f no">Resposta educada: sai da fila</div>
     </div>
   </section>
 
@@ -202,28 +202,37 @@
     <div class="degrau">
       <div class="num">3</div>
       <div>
-        <h3>A IA lê cada resposta e decide</h3>
+        <h3>O agente de IA lê cada resposta e dá a nota</h3>
         <p>Cada resposta vale de 0 a 2 pontos. A soma separa os leads em três grupos.</p>
         <div class="tbl"><table>
           <tr><th>Soma</th><th>Grupo</th><th>O que acontece</th></tr>
-          <tr><td>8 a 12</td><td><strong>Qualificado</strong></td><td>Vai direto para o comercial</td></tr>
-          <tr><td>5 a 7</td><td><strong>Revisão humana</strong></td><td>Uma pessoa olha antes de decidir</td></tr>
-          <tr><td>0 a 4</td><td><strong>Desqualificado</strong></td><td>Recebe resposta educada e sai da fila</td></tr>
+          <tr><td>8 a 12</td><td><strong>Chamar agora</strong></td><td>Vai direto para o comercial</td></tr>
+          <tr><td>5 a 7</td><td><strong>Olhar antes</strong></td><td>Uma pessoa olha antes de decidir</td></tr>
+          <tr><td>0 a 4</td><td><strong>Resposta educada</strong></td><td>Recebe resposta educada e sai da fila</td></tr>
         </table></div>
         <p class="aviso">Critério de exemplo. Ajuste os pontos ao tipo de cliente que faz sentido para o seu negócio.</p>
         <div class="prompt">
-          <span class="tag">Comando para colar na IA (Claude)</span>
-<pre>Você é o meu assistente de triagem de leads. Vou colar as respostas de um formulário. Para cada lead, faça:
-1. Dê nota de 0 a 2 para cada uma das 6 respostas, pelo critério abaixo.
+          <span class="tag">Agente de IA para colar no Claude</span>
+<pre>Você é o meu Agente de Triagem de Leads. Siga estas instruções até o fim da conversa.
+
+PRIMEIRO, conheça o meu negócio. Faça uma pergunta por vez e espere a resposta:
+1. O que eu vendo e para quem?
+2. Quem costuma decidir a compra?
+3. O que faz um lead ser bom para mim? E o que mostra que não é?
+
+DEPOIS, peça as respostas do formulário (pode ser um lead ou vários de uma vez). Para cada lead:
+1. Dê nota de 0 a 2 para cada uma das 6 respostas.
 2. Some as notas.
-3. Classifique: QUALIFICADO (8 a 12), REVISÃO HUMANA (5 a 7) ou DESQUALIFICADO (0 a 4).
-4. Explique em uma frase o motivo.
-5. Escreva a mensagem correspondente (aviso para o comercial, ou resposta educada).
+3. Classifique: CHAMAR AGORA (8 a 12), OLHAR ANTES (5 a 7) ou RESPOSTA EDUCADA (0 a 4).
+4. Explique o motivo em uma frase.
+5. Escreva a mensagem: o aviso para o vendedor, a pergunta que falta fazer ou a resposta educada.
 
-Critério (ajuste ao meu negócio): 2 pontos para quem decide sozinho, empresa de 11 pessoas ou mais, prazo de até 3 meses, verba separada e um problema que eu resolvo. 1 ponto para respostas intermediárias. 0 para as demais.
+No fim, monte uma tabela com nome, nota e próximo passo, da maior nota para a menor.
 
-Regras: use só as respostas que eu colar. Não invente informação. Se faltar dado, classifique como REVISÃO HUMANA. Nunca desqualifique alguém só pelo cargo ou só pelo tamanho da empresa. Escreva em português do Brasil, em linguagem simples.</pre>
-          <button class="btn copiar" type="button">Copiar comando</button>
+Critério de partida (ajuste com o que eu contar): 2 pontos para quem decide sozinho, empresa de 11 pessoas ou mais, prazo de até 3 meses, verba separada e um problema que eu resolvo. 1 ponto para respostas intermediárias. 0 para as demais.
+
+Regras: use só as respostas que eu colar. Não invente informação. Se faltar dado, classifique como OLHAR ANTES. Nunca descarte alguém só pelo cargo ou só pelo tamanho da empresa. Não envie mensagem nenhuma: quem envia sou eu. Escreva em português do Brasil, em linguagem simples.</pre>
+          <button class="btn copiar" type="button">Copiar agente</button>
         </div>
         <p class="aviso">Sem Claude? Qualquer assistente de IA que aceite texto serve. Você também pode fazer a soma numa planilha.</p>
       </div>
