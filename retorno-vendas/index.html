@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como descobrir qual campanha traz cliente, e não só lead · Maiky Miguel · Zayvon</title>
+<meta name="description" content="Agente de IA e planilha pronta para cruzar os leads dos anúncios com as vendas e mostrar qual campanha traz cliente. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#116BF8; --azul-medio:#052698; --azul-escuro:#031452; --ciano:#21BCEE;
+    --cinza:#5A6072; --cinza-claro:#878EA0; --fundo:#FFFFFF; --fundo-2:#F4F7FB;
+    --linha:#DCE3EB; --verde:#1F8A4C; --vermelho:#C8372D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--cinza);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro);line-height:1.15;margin:0}
+  h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:16px}
+  h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  p{margin:0 0 14px}
+  strong{color:var(--azul-escuro)}
+  .mark{background:linear-gradient(transparent 58%, rgba(33,188,238,.55) 58%);padding:0 2px}
+  .eyebrow{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+
+  /* capa (escura, com a logo) */
+  .capa{background:var(--azul-escuro);padding:40px 0 56px;border-bottom:4px solid var(--azul)}
+  .capa .logo{height:26px;display:block;margin-bottom:44px}
+  .capa .eyebrow{color:var(--ciano)}
+  .capa .mark{background:none;color:var(--ciano);padding:0}
+  .capa .promessa{font-size:20px;color:#C9D6EE;margin-top:18px;max-width:640px}
+  .tempo{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px}
+
+  section{padding:48px 0;border-bottom:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+  .passo{background:var(--fundo-2);border-radius:14px;padding:20px}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px "Instrument Sans",sans-serif;margin-bottom:10px}
+
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--azul-medio);background:var(--fundo-2);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+  .bloco{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .bloco p:last-child{margin:0}
+  ol.how,ul.how{margin:8px 0 0;padding-left:22px}
+  ol.how li,ul.how li{margin-bottom:8px}
+  .aviso{font-size:15px;color:var(--cinza-claro)}
+
+  .degrau{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-top:1px dashed var(--linha)}
+  .degrau:first-of-type{border-top:0}
+  .num{width:72px;height:72px;border-radius:16px;background:var(--azul-medio);color:#fff;display:grid;place-items:center;font:700 32px "Instrument Sans",sans-serif}
+  .degrau.ult .num{background:var(--azul)}
+
+  /* calculadora */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+  .calc label{font-size:14px;font-weight:600;color:var(--azul-medio)}
+  .calc input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;font:500 17px "Instrument Sans",sans-serif;color:var(--azul-escuro)}
+  .calc input:focus{outline:2px solid var(--azul);border-color:transparent}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--fundo-2);border-radius:14px;padding:16px}
+  .card .k{font-size:13px;color:var(--cinza-claro)}
+  .card .v{font:700 26px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+  .card.destaque{background:var(--azul)} .card.destaque .k{color:#D8E6FF} .card.destaque .v{color:#fff}
+  .leitura{margin-top:16px}
+
+  /* diagnóstico */
+  .perg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .perg input{margin-top:4px;width:20px;height:20px;accent-color:var(--azul);flex:none}
+  .perg:has(input:checked){background:var(--fundo-2);border-color:var(--azul)}
+  .nota{font:700 28px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl{overflow-x:auto}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+  th{color:var(--azul-medio);font-weight:600;background:var(--fundo-2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+  .prompt{border:1px solid var(--linha);border-radius:14px;padding:18px;margin:16px 0}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;background:var(--fundo-2);border-radius:10px;padding:14px;margin:10px 0 12px;font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(.93)} .btn.grande{font-size:17px;padding:14px 26px}
+
+  /* quem preparou */
+  .autor{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center}
+  .autor img{width:160px;height:160px;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block;border:4px solid var(--fundo-2)}
+  .autor .nome{font:700 24px "Instrument Sans",sans-serif;color:var(--azul-escuro);margin-bottom:2px}
+  .autor .cargo{color:var(--azul);font-weight:600;margin-bottom:12px}
+
+  .proximo{background:var(--azul-escuro);color:#fff;border-radius:18px;padding:32px;margin:48px 0}
+  .proximo h2{color:#fff}
+  .proximo p{color:#D2DDF2;margin:0}
+  .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+
+  footer{background:var(--azul-escuro);padding:32px 0 44px;font-size:14px;color:#9FB0D0}
+  footer img{height:22px;display:block;margin-bottom:14px}
+  @media (max-width:560px){.degrau{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:26px}.proximo{padding:24px}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:150px;height:150px}}
+
+  .baixar{display:inline-block;margin:20px 0 0 10px;background:#fff;color:var(--azul-escuro);font:600 15px "Instrument Sans",sans-serif;border-radius:999px;padding:8px 16px;text-decoration:none}
+  /* fluxo */
+  .fluxo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+  .fluxo .f{background:var(--fundo-2);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:600;color:var(--azul-medio);font-size:15px}
+  .fluxo .f.ok{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .fluxo .f.no{background:#fff;color:var(--cinza);border-style:dashed}
+  .fluxo .s{color:var(--azul);font-weight:700}
+  /* fotos */
+  .painel{display:block;width:100%;max-width:520px;margin:18px auto 0;border:1px solid var(--linha);border-radius:12px}
+  .autor{grid-template-columns:220px 1fr}
+  .autor img{width:220px;height:220px;border-radius:10px;object-position:50% 50%}
+  @media (max-width:640px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:220px;height:220px}}
+  /* impressão (PDF A4) */
+  @page{size:A4;margin:12mm 12mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;line-height:1.38}
+    .capa{padding:14px 0 16px}
+    .capa .logo{margin-bottom:14px;height:20px}
+    h1{font-size:26px} h2{font-size:18px;margin-bottom:8px} h3{font-size:13.5px;margin-bottom:4px}
+    .capa .promessa{font-size:15px;margin-top:10px}
+    section{padding:12px 0;break-inside:auto}
+    .degrau,.prompt,.bloco,.tbl,.passo,.autor,.proximo{break-inside:avoid}
+    .degrau{padding:8px 0;gap:12px;grid-template-columns:44px 1fr}
+    .num{width:44px;height:44px;font-size:18px;border-radius:10px}
+    .prompt{padding:9px;margin:7px 0} .prompt pre{font-size:10px;padding:8px;margin:4px 0 0;line-height:1.35}
+    .prompt .btn,.btn.copiar{display:none}
+    th,td{padding:4px 7px;font-size:11px}
+    .passo{padding:9px} .passo h3{font-size:13px} .passo p{margin:0}
+    .autor{grid-template-columns:90px 1fr;gap:14px} .autor img{border-radius:12px}
+    .proximo{padding:14px;margin:12px 0 6px} .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+    footer{padding:10px 0 8px}
+    a{text-decoration:none}
+    .aviso{font-size:10.5px;margin-bottom:8px}
+    #exemplo{break-before:page}
+    .baixar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <img class="logo" src="logo-branca.png" alt="Zayvon">
+    <div class="eyebrow">Material gratuito · Maiky Miguel</div>
+    <h1>Como descobrir qual campanha traz <span class="mark">cliente</span>, e não só <span class="mark">lead</span></h1>
+    <p class="promessa">Em 10 minutos você monta a tabela que mostra qual campanha vendeu e prepara a lista de vendas para contar à plataforma de anúncio.</p>
+    <span class="tempo">Leitura de 10 minutos · teste na mesma semana</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Como usar em 3 passos</h2>
+    <div class="passos">
+      <div class="passo"><h3>Anote de onde veio cada lead</h3><p>Cada lead precisa ter o nome da campanha ao lado. Sem isso, nada se cruza.</p></div>
+      <div class="passo"><h3>Cole leads e vendas no agente</h3><p>O agente de IA monta a tabela por campanha e a lista de vendas. Cole o agente no Claude.</p></div>
+      <div class="passo"><h3>Conte as vendas ao anúncio</h3><p>Envie a lista à plataforma de anúncio e acompanhe 3 números por semana.</p></div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="eyebrow">Por que o relatório engana</div>
+    <h2>O relatório do anúncio conta lead, não venda</h2>
+    <p>Imagine uma empresa B2B (que vende para outras empresas) com 3 campanhas de anúncio. O relatório mostra o custo de cada lead, e a campanha mais barata parece a melhor.</p>
+    <p>O que ninguém fez foi cruzar essa lista com quem comprou. A campanha com mais leads pode ser a que não vendeu nada, e a que parecia cara pode ser a única que traz cliente.</p>
+    <p class="aviso">Cenário ilustrativo, não é um caso real.</p>
+    <div class="fluxo">
+      <div class="f">Anúncio</div><div class="s">→</div>
+      <div class="f">Lead com o nome da campanha</div><div class="s">→</div>
+      <div class="f">Venda anotada</div><div class="s">→</div>
+      <div class="f">IA cruza os dois</div><div class="s">→</div>
+      <div class="f ok">Tabela: qual campanha vende</div>
+    </div>
+  </section>
+
+  <section id="painel">
+    <div class="eyebrow">Veja funcionando</div>
+    <h2>O ranking muda quando entram as vendas</h2>
+    <img class="painel" src="painel-venda.gif" alt="Animação de três campanhas: no relatório a campanha A parece a melhor, depois de cruzar com as vendas a campanha C é a que traz cliente">
+  </section>
+
+  <section id="passos">
+    <div class="eyebrow">O passo a passo</div>
+    <h2>Cinco passos, do lead à decisão</h2>
+
+    <div class="degrau">
+      <div class="num">1</div>
+      <div>
+        <h3>Faça cada lead chegar com o nome da campanha</h3>
+        <p>No formulário do anúncio, deixe um campo escondido que guarda o nome da campanha (peça a quem cuida dos anúncios, é um recurso comum nas ferramentas de formulário). Se não der agora, comece à mão: ao receber o lead, escreva ao lado de qual campanha ele veio.</p>
+        <p class="aviso">Sem a campanha ao lado do lead, a IA não tem como saber qual anúncio trouxe quem.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">2</div>
+      <div>
+        <h3>Anote quem comprou</h3>
+        <p>Numa planilha (ou no CRM, o sistema onde ficam os contatos), mantenha uma linha por lead. Quando o lead virar cliente, marque "sim" e escreva o valor e a data da venda.</p>
+        <div class="prompt">
+          <span class="tag">Modelo de planilha (cole numa planilha)</span>
+<pre>Nome;E-mail;Telefone;Campanha;Data do lead;Comprou;Valor da venda;Data da venda
+Lead exemplo 1;lead1@exemplo.com;11900000001;Campanha C;02/12;sim;1000;15/12
+Lead exemplo 2;lead2@exemplo.com;11900000002;Campanha A;03/12;não;;
+Lead exemplo 3;lead3@exemplo.com;11900000003;Campanha B;04/12;sim;1000;18/12</pre>
+          <button class="btn copiar" type="button">Copiar modelo</button>
+        </div>
+        <p class="aviso">Dados de exemplo, todos inventados. Troque pelos seus.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">3</div>
+      <div>
+        <h3>O agente de IA cruza leads e vendas e monta a tabela</h3>
+        <p>Ele pergunta quanto você investiu em cada campanha, lê a planilha e devolve, por campanha, quantos leads, quantas vendas e quanto custou cada venda.</p>
+        <div class="prompt">
+          <span class="tag">Agente de IA para colar no Claude</span>
+<pre>Você é o meu Agente de Retorno de Vendas. Siga estas instruções até o fim da conversa.
+
+PRIMEIRO, conheça os meus anúncios. Faça uma pergunta por vez e espere a resposta:
+1. Quais campanhas eu tenho rodando e quanto investi em cada uma no período?
+2. Qual é o período que vamos analisar?
+3. Em que formato vou colar os dados? (planilha copiada, uma linha por lead)
+
+DEPOIS, peça a minha lista de leads com as colunas: nome, e-mail, telefone, campanha, data do lead, comprou (sim ou não), valor da venda, data da venda.
+
+Com a lista, monte uma tabela por campanha:
+- leads, vendas, % de leads que viraram venda
+- custo por lead (verba ÷ leads)
+- custo por venda (verba ÷ vendas)
+- valor vendido
+Ordene da campanha com menor custo por venda para a maior. Campanha com lead e nenhuma venda aparece como "só traz lead".
+
+Depois da tabela:
+1. Escreva em 3 linhas o que a tabela mostra, em linguagem simples.
+2. Se o total de vendas for menor que 10, ou se alguma campanha tiver menos de 3 vendas, diga claramente que há poucos dados para decidir e o que fazer até ter mais (por exemplo, esperar mais 2 semanas).
+3. Sugira uma ação por campanha (manter, olhar antes ou reduzir), deixando claro que a decisão é minha.
+4. Monte a lista de vendas para enviar à plataforma de anúncio: uma linha por cliente, com e-mail, telefone, valor e data da venda. Só quem comprou.
+
+Regras: use só os dados que eu colar. Não invente número. Se faltar dado, pergunte. Não envie nada para nenhuma plataforma: quem envia sou eu. Escreva em português do Brasil, em linguagem simples.</pre>
+          <button class="btn copiar" type="button">Copiar agente</button>
+        </div>
+        <p class="aviso">Sem Claude? Qualquer assistente de IA que aceite texto serve. Você também pode fazer as contas numa planilha: verba ÷ leads e verba ÷ vendas.</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">4</div>
+      <div>
+        <h3>Conte as vendas à plataforma de anúncio</h3>
+        <p>As plataformas aprendem com o que você conta a elas. Se só chega o lead, elas procuram mais gente que preenche formulário. Se chega a venda, elas passam a procurar quem compra.</p>
+        <ul class="how">
+          <li><strong>Meta (Facebook e Instagram):</strong> procure por "conversões offline" ou "API de Conversões" na central de ajuda.</li>
+          <li><strong>Google:</strong> procure por "importar conversões offline" na central de ajuda.</li>
+          <li><strong>LinkedIn:</strong> procure por "conversões offline" no Gerenciador de Campanhas.</li>
+        </ul>
+        <p>Use a lista de vendas que o agente montou e siga o formato que a plataforma pede. Os nomes dos menus mudam com o tempo, por isso confira sempre a central de ajuda de cada uma.</p>
+        <p class="aviso"><strong>Cuidado com os dados:</strong> envie só quem já é seu cliente, apenas para medir e melhorar os anúncios, e deixe isso claro na sua política de privacidade. Na dúvida, fale com quem cuida da LGPD (a lei de proteção de dados) na sua empresa.</p>
+      </div>
+    </div>
+
+    <div class="degrau ult">
+      <div class="num">5</div>
+      <div>
+        <h3>Como medir se melhorou: 3 números por semana</h3>
+        <ul class="how">
+          <li><strong>Custo por venda de cada campanha.</strong> É o número que pesa no seu caixa.</li>
+          <li><strong>% de leads que viram venda</strong>, por campanha. Mostra qual anúncio atrai quem compra.</li>
+          <li><strong>Dias do lead até a venda.</strong> Ajuda a não julgar uma campanha cedo demais.</li>
+        </ul>
+        <p class="aviso">Anote por 4 semanas antes de mexer na verba. Mude uma campanha por vez, para saber o que funcionou.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <div class="eyebrow">Cuidados</div>
+    <h2>O que a IA não decide sozinha</h2>
+    <div class="tbl"><table>
+      <tr><th>A IA pode</th><th>Uma pessoa decide</th></tr>
+      <tr><td>Cruzar leads e vendas e calcular o custo por venda</td><td>Quanto de verba cada campanha recebe</td></tr>
+      <tr><td>Avisar quando há poucos dados</td><td>Pausar ou manter uma campanha</td></tr>
+      <tr><td>Montar a lista de vendas no formato certo</td><td>Enviar essa lista à plataforma e conferir se é permitido</td></tr>
+    </table></div>
+    <div class="bloco"><p><strong>Poucas vendas não decidem nada.</strong> Com 1 ou 2 vendas por campanha, a diferença pode ser sorte. Espere juntar mais vendas antes de pausar qualquer anúncio.</p></div>
+    <p class="aviso"><strong>Funciona sem comprar nada específico:</strong> a planilha pode ser feita em qualquer ferramenta e a IA pode ser qualquer assistente de texto.</p>
+  </section>
+
+  <section id="exemplo">
+    <div class="eyebrow">Um exemplo preenchido</div>
+    <h2>Como a tabela fica</h2>
+    <p class="aviso">Valores de exemplo, com R$ 3.000 investidos em cada campanha.</p>
+    <div class="tbl"><table>
+      <tr><th>Campanha</th><th>Leads</th><th>Vendas</th><th>Custo por lead</th><th>Custo por venda</th></tr>
+      <tr><td><strong>C</strong></td><td class="n">9</td><td class="n">3</td><td class="n">R$ 333</td><td class="n"><strong>R$ 1.000</strong></td></tr>
+      <tr><td><strong>B</strong></td><td class="n">22</td><td class="n">1</td><td class="n">R$ 136</td><td class="n"><strong>R$ 3.000</strong></td></tr>
+      <tr><td><strong>A</strong></td><td class="n">40</td><td class="n">0</td><td class="n">R$ 75</td><td class="n"><strong>sem venda</strong></td></tr>
+    </table></div>
+    <p class="aviso">Resultado: no relatório, a campanha A parece a melhor. Com as vendas, a C é a que traz cliente.</p>
+  </section>
+
+  <section id="autor">
+    <div class="eyebrow">Quem preparou este material</div>
+    <div class="autor">
+      <img src="maiky-notebook.jpg" alt="Maiky Miguel">
+      <div>
+        <div class="nome">Maiky Miguel</div>
+        <div class="cargo">Zayvon Assessoria</div>
+        <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
+        <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
+        <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial. O anúncio atrai quem realmente pode comprar, e a agenda do seu time fica reservada para essa pessoa.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="proximo">
+    <h2>O próximo passo</h2>
+    <p>Se quiser olhar isso junto, é só pedir uma conversa.</p>
+    <p style="margin-top:20px"><a class="btn grande" href="https://cal.com/maiky-miguel-rh5mjb/40min?overlayCalendar=true" target="_blank" rel="noopener">Pedir uma conversa</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-branca.png" alt="Zayvon">
+    <span>Maiky Miguel · Zayvon Assessoria</span>
+    <p style="margin-top:12px">Material gratuito. Este material não promete resultado. Os critérios e valores são exemplos para você adaptar.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const pre = b.parentElement.querySelector('pre');
+    const label = b.textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = label, 1800); };
+    const manual = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: aperte Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(ok).catch(manual); else manual();
+  }));
+</script>
+</body>
+</html>
