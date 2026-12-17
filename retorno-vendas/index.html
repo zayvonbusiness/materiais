@@ -106,9 +106,9 @@
   .fluxo .s{color:var(--azul);font-weight:700}
   /* fotos */
   .painel{display:block;width:100%;max-width:520px;margin:18px auto 0;border:1px solid var(--linha);border-radius:12px}
-  .autor{grid-template-columns:220px 1fr}
-  .autor img{width:220px;height:220px;border-radius:10px;object-position:50% 50%}
-  @media (max-width:640px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:220px;height:220px}}
+  .autor{grid-template-columns:400px 1fr;gap:36px;align-items:center}
+  .autor img{width:400px;height:400px;border-radius:12px;object-position:50% 50%}
+  @media (max-width:640px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(400px,100%);height:auto;aspect-ratio:1/1}}
   /* impressão (PDF A4) */
   @page{size:A4;margin:12mm 12mm}
   @media print{
