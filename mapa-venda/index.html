@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O mapa do anúncio até a venda · Maiky Miguel · Zayvon</title>
+<meta name="description" content="As 5 etapas que ligam o anúncio à venda: anúncio nichado, quiz, IA, vendedor e API de Conversões. Com agente de IA pronto. Por Maiky Miguel, Zayvon Assessoria.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#116BF8; --azul-medio:#052698; --azul-escuro:#031452; --ciano:#21BCEE;
+    --cinza:#5A6072; --cinza-claro:#878EA0; --fundo:#FFFFFF; --fundo-2:#F4F7FB;
+    --linha:#DCE3EB; --verde:#1F8A4C; --vermelho:#C8372D;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--cinza);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro);line-height:1.15;margin:0}
+  h1{font-size:clamp(32px,6vw,52px);font-weight:700;letter-spacing:-.02em;color:#fff}
+  h2{font-size:clamp(24px,4vw,32px);font-weight:700;margin-bottom:16px}
+  h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  p{margin:0 0 14px}
+  strong{color:var(--azul-escuro)}
+  .mark{background:linear-gradient(transparent 58%, rgba(33,188,238,.55) 58%);padding:0 2px}
+  .eyebrow{font:600 13px/1 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+
+  /* capa (escura, com a logo) */
+  .capa{background:var(--azul-escuro);padding:40px 0 56px;border-bottom:4px solid var(--azul)}
+  .capa .logo{height:26px;display:block;margin-bottom:44px}
+  .capa .eyebrow{color:var(--ciano)}
+  .capa .mark{background:none;color:var(--ciano);padding:0}
+  .capa .promessa{font-size:20px;color:#C9D6EE;margin-top:18px;max-width:640px}
+  .tempo{display:inline-block;margin-top:20px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px}
+
+  section{padding:48px 0;border-bottom:1px solid var(--linha)}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
+  .passo{background:var(--fundo-2);border-radius:14px;padding:20px}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px "Instrument Sans",sans-serif;margin-bottom:10px}
+
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--azul-medio);background:var(--fundo-2);border-radius:6px;padding:3px 10px;margin-bottom:10px}
+  .bloco{background:var(--fundo-2);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .bloco p:last-child{margin:0}
+  ol.how,ul.how{margin:8px 0 0;padding-left:22px}
+  ol.how li,ul.how li{margin-bottom:8px}
+  .aviso{font-size:15px;color:var(--cinza-claro)}
+
+  .degrau{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-top:1px dashed var(--linha)}
+  .degrau:first-of-type{border-top:0}
+  .num{width:72px;height:72px;border-radius:16px;background:var(--azul-medio);color:#fff;display:grid;place-items:center;font:700 32px "Instrument Sans",sans-serif}
+  .degrau.ult .num{background:var(--azul)}
+
+  /* calculadora */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+  .calc label{font-size:14px;font-weight:600;color:var(--azul-medio)}
+  .calc input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--linha);border-radius:10px;font:500 17px "Instrument Sans",sans-serif;color:var(--azul-escuro)}
+  .calc input:focus{outline:2px solid var(--azul);border-color:transparent}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .card{background:var(--fundo-2);border-radius:14px;padding:16px}
+  .card .k{font-size:13px;color:var(--cinza-claro)}
+  .card .v{font:700 26px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+  .card.destaque{background:var(--azul)} .card.destaque .k{color:#D8E6FF} .card.destaque .v{color:#fff}
+  .leitura{margin-top:16px}
+
+  /* diagnóstico */
+  .perg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;cursor:pointer}
+  .perg input{margin-top:4px;width:20px;height:20px;accent-color:var(--azul);flex:none}
+  .perg:has(input:checked){background:var(--fundo-2);border-color:var(--azul)}
+  .nota{font:700 28px "Instrument Sans",sans-serif;color:var(--azul-medio)}
+
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  .tbl{overflow-x:auto}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+  th{color:var(--azul-medio);font-weight:600;background:var(--fundo-2)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+  .prompt{border:1px solid var(--linha);border-radius:14px;padding:18px;margin:16px 0}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;background:var(--fundo-2);border-radius:10px;padding:14px;margin:10px 0 12px;font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--azul-escuro)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;font:600 15px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+  .btn:hover{filter:brightness(.93)} .btn.grande{font-size:17px;padding:14px 26px}
+
+  /* quem preparou */
+  .autor{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center}
+  .autor img{width:160px;height:160px;object-fit:cover;object-position:50% 18%;border-radius:50%;display:block;border:4px solid var(--fundo-2)}
+  .autor .nome{font:700 24px "Instrument Sans",sans-serif;color:var(--azul-escuro);margin-bottom:2px}
+  .autor .cargo{color:var(--azul);font-weight:600;margin-bottom:12px}
+
+  .proximo{background:var(--azul-escuro);color:#fff;border-radius:18px;padding:32px;margin:48px 0}
+  .proximo h2{color:#fff}
+  .proximo p{color:#D2DDF2;margin:0}
+  .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+
+  footer{background:var(--azul-escuro);padding:32px 0 44px;font-size:14px;color:#9FB0D0}
+  footer img{height:22px;display:block;margin-bottom:14px}
+  @media (max-width:560px){.degrau{grid-template-columns:1fr}.num{width:56px;height:56px;font-size:26px}.proximo{padding:24px}.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:150px;height:150px}}
+
+  .baixar{display:inline-block;margin:20px 0 0 10px;background:#fff;color:var(--azul-escuro);font:600 15px "Instrument Sans",sans-serif;border-radius:999px;padding:8px 16px;text-decoration:none}
+  /* fluxo */
+  .fluxo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+  .fluxo .f{background:var(--fundo-2);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:600;color:var(--azul-medio);font-size:15px}
+  .fluxo .f.ok{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .fluxo .f.no{background:#fff;color:var(--cinza);border-style:dashed}
+  .fluxo .s{color:var(--azul);font-weight:700}
+  /* fotos */
+  .painel{display:block;width:100%;max-width:520px;margin:18px auto 0;border:1px solid var(--linha);border-radius:12px}
+  .autor{grid-template-columns:400px 1fr;gap:36px;align-items:center}
+  .autor img{width:400px;height:400px;border-radius:12px;object-position:50% 50%}
+  @media (max-width:640px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(400px,100%);height:auto;aspect-ratio:1/1}}
+  /* impressão (PDF A4) */
+  @page{size:A4;margin:12mm 12mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;line-height:1.38}
+    .capa{padding:14px 0 16px}
+    .capa .logo{margin-bottom:14px;height:20px}
+    h1{font-size:26px} h2{font-size:18px;margin-bottom:8px} h3{font-size:13.5px;margin-bottom:4px}
+    .capa .promessa{font-size:15px;margin-top:10px}
+    section{padding:12px 0;break-inside:auto}
+    .degrau,.prompt,.bloco,.tbl,.passo,.autor,.proximo{break-inside:avoid}
+    .degrau{padding:8px 0;gap:12px;grid-template-columns:44px 1fr}
+    .num{width:44px;height:44px;font-size:18px;border-radius:10px}
+    .prompt{padding:9px;margin:7px 0} .prompt pre{font-size:10px;padding:8px;margin:4px 0 0;line-height:1.35}
+    .prompt .btn,.btn.copiar{display:none}
+    th,td{padding:4px 7px;font-size:11px}
+    .passo{padding:9px} .passo h3{font-size:13px} .passo p{margin:0}
+    .autor{grid-template-columns:90px 1fr;gap:14px} .autor img{border-radius:12px}
+    .proximo{padding:14px;margin:12px 0 6px} .proximo .btn{background:var(--ciano);color:var(--azul-escuro)}
+    footer{padding:10px 0 8px}
+    a{text-decoration:none}
+    .aviso{font-size:10.5px;margin-bottom:8px}
+    #exemplo{break-before:page}
+    .baixar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <img class="logo" src="logo-branca.png" alt="Zayvon">
+    <div class="eyebrow">Material gratuito · Maiky Miguel</div>
+    <h1>O mapa do <span class="mark">anúncio</span> até a <span class="mark">venda</span></h1>
+    <p class="promessa">As 5 etapas que eu uso para o anúncio chamar quem decide, o vendedor falar com quem pode comprar e a venda voltar para o anúncio.</p>
+    <span class="tempo">Leitura de 10 minutos · comece na mesma semana</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Como usar em 3 passos</h2>
+    <div class="passos">
+      <div class="passo"><h3>Veja o mapa</h3><p>São 5 etapas. Marque quais você já tem e quais estão faltando.</p></div>
+      <div class="passo"><h3>Cole o agente no Claude</h3><p>Ele faz perguntas sobre o seu negócio e desenha o seu mapa.</p></div>
+      <div class="passo"><h3>Arrume um vazamento por vez</h3><p>Comece pela primeira etapa que estiver quebrada.</p></div>
+    </div>
+  </section>
+
+  <section id="painel">
+    <div class="eyebrow">O caminho inteiro</div>
+    <h2>Cada etapa entrega para a próxima</h2>
+    <img class="painel" src="painel-mapa.gif" alt="Animação das 5 etapas: anúncio nichado, quiz, IA, vendedor e API de Conversões, com a venda voltando para o anúncio">
+  </section>
+
+  <section id="passos">
+    <div class="eyebrow">O mapa</div>
+    <h2>As 5 etapas, do anúncio à venda</h2>
+
+    <div class="degrau">
+      <div class="num">1</div>
+      <div>
+        <h3>Anúncio nichado: chame quem decide</h3>
+        <p>Um anúncio para "todo mundo" traz qualquer um. Escolha um nicho e um cargo, e diga no próprio anúncio para quem ele é.</p>
+        <ul class="how">
+          <li>Cite o tipo de empresa: "para indústrias", "para empresas de software".</li>
+          <li>Cite quem decide: dono, sócio ou diretor.</li>
+          <li>Diga uma dor só, com palavras do dia a dia.</li>
+        </ul>
+        <p class="aviso">Exemplo: "Dono de indústria: seu vendedor passa o dia orçando para quem não compra?"</p>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">2</div>
+      <div>
+        <h3>Quiz: separe curioso de comprador</h3>
+        <p>Antes de o lead chegar ao vendedor, ele responde perguntas de marcar.</p>
+        <div class="tbl"><table>
+          <tr><th>Pergunta</th><th>O que revela</th></tr>
+          <tr><td>Qual é o seu cargo?</td><td>Se a pessoa decide</td></tr>
+          <tr><td>Quantas pessoas trabalham na empresa?</td><td>Se o porte combina com o que você vende</td></tr>
+          <tr><td>O que você quer resolver?</td><td>Se você resolve esse problema</td></tr>
+          <tr><td>Para quando precisa?</td><td>A urgência</td></tr>
+          <tr><td>Já tem verba separada?</td><td>Se dá para comprar agora</td></tr>
+          <tr><td>Como os clientes chegam hoje?</td><td>Por onde começar a conversa</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">3</div>
+      <div>
+        <h3>IA: responder, qualificar e agendar</h3>
+        <p>A IA faz o trabalho repetido, na hora, e entrega para o vendedor só o que vale uma conversa.</p>
+        <div class="tbl"><table>
+          <tr><th>Passe para a IA</th><th>Deixe com o vendedor</th></tr>
+          <tr><td>Primeira resposta ao lead</td><td>A conversa sobre o problema do cliente</td></tr>
+          <tr><td>Perguntas de qualificação e nota</td><td>A proposta e o preço</td></tr>
+          <tr><td>Agendamento e lembrete</td><td>A negociação</td></tr>
+          <tr><td>Anotar tudo no CRM (o sistema dos contatos)</td><td>O fechamento</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="degrau">
+      <div class="num">4</div>
+      <div>
+        <h3>Vendedor: só a conversa que pode virar venda</h3>
+        <p>O vendedor recebe um resumo antes de falar com a pessoa.</p>
+        <div class="prompt">
+          <span class="tag">Modelo de aviso para o vendedor</span>
+<pre>Lead para chamar: [nome], [cargo] na [empresa].
+Quer resolver: [problema]. Prazo: [prazo]. Verba: [sim / levantando].
+Veio do anúncio: [campanha].
+Depois da conversa, marque: fechou, em negociação ou não era para nós.</pre>
+          <button class="btn copiar" type="button">Copiar modelo</button>
+        </div>
+        <p class="aviso">A última linha é o que alimenta a etapa 5. Sem ela, o anúncio nunca fica sabendo quem comprou.</p>
+      </div>
+    </div>
+
+    <div class="degrau ult">
+      <div class="num">5</div>
+      <div>
+        <h3>API de Conversões: conte ao anúncio quem comprou</h3>
+        <p>É uma ligação entre o seu sistema e a plataforma de anúncio. Quando o vendedor marca "fechou", o aviso volta para o anúncio, que passa a procurar mais gente parecida com quem compra, e não só quem preenche formulário.</p>
+        <ul class="how">
+          <li><strong>Meta:</strong> procure por "API de Conversões" na central de ajuda.</li>
+          <li><strong>Google:</strong> procure por "importar conversões offline".</li>
+          <li><strong>LinkedIn:</strong> procure por "API de Conversões" no Gerenciador de Campanhas.</li>
+        </ul>
+        <p class="aviso"><strong>Cuidado com os dados:</strong> use só para medir e melhorar os anúncios e deixe isso claro na sua política de privacidade, como pede a LGPD (a lei de proteção de dados).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agente">
+    <div class="eyebrow">Faça o seu</div>
+    <h2>O agente que desenha o mapa do seu negócio</h2>
+    <div class="prompt">
+      <span class="tag">Agente de IA para colar no Claude</span>
+<pre>Você é o meu Agente do Mapa de Vendas. Siga estas instruções até o fim da conversa.
+
+Faça uma pergunta por vez e espere a resposta:
+1. O que eu vendo, para que tipo de empresa e quem decide a compra?
+2. Onde eu anuncio e o que o anúncio diz hoje?
+3. O que o lead preenche antes de chegar no vendedor?
+4. Quem responde o lead, em quanto tempo e como agenda?
+5. Como o vendedor recebe o lead e onde anota o resultado?
+6. A plataforma de anúncio fica sabendo quem comprou? Como?
+
+Depois, me entregue:
+1. O meu mapa em 5 etapas (anúncio nichado, quiz, IA, vendedor, API de Conversões), cada uma marcada como OK, FRACA ou FALTANDO, com o motivo em uma frase.
+2. A primeira etapa a arrumar e o passo a passo para esta semana.
+3. Um texto de anúncio para o meu nicho e 6 perguntas de quiz para o meu negócio.
+4. A lista do que passar para a IA e do que deixar com o vendedor.
+5. Os 3 números que devo olhar toda semana.
+
+Regras: use só o que eu contar. Não invente número nem prometa resultado. Se faltar informação, pergunte. Escreva em português do Brasil, em linguagem simples.</pre>
+      <button class="btn copiar" type="button">Copiar agente</button>
+    </div>
+    <p class="aviso">Sem Claude? Qualquer assistente de IA que aceite texto serve.</p>
+  </section>
+
+  <section id="limites">
+    <div class="eyebrow">Onde o dinheiro vaza</div>
+    <h2>Ache o seu vazamento</h2>
+    <div class="tbl"><table>
+      <tr><th>O que acontece</th><th>Etapa para arrumar</th></tr>
+      <tr><td>Chega gente de todo tipo</td><td>1. Anúncio</td></tr>
+      <tr><td>O vendedor liga para curioso</td><td>2. Quiz</td></tr>
+      <tr><td>O lead espera horas por resposta</td><td>3. IA</td></tr>
+      <tr><td>Ninguém anota o que aconteceu</td><td>4. Vendedor</td></tr>
+      <tr><td>O anúncio traz lead barato que não compra</td><td>5. API de Conversões</td></tr>
+    </table></div>
+    <div class="bloco"><p><strong>Arrume uma etapa por vez.</strong> Se mudar tudo junto, você não sabe o que funcionou.</p></div>
+  </section>
+
+  <section id="autor">
+    <div class="eyebrow">Quem preparou este material</div>
+    <div class="autor">
+      <img src="maiky-notebook.jpg" alt="Maiky Miguel">
+      <div>
+        <div class="nome">Maiky Miguel</div>
+        <div class="cargo">Zayvon Assessoria</div>
+        <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
+        <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
+        <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial. O anúncio atrai quem realmente pode comprar, e a agenda do seu time fica reservada para essa pessoa.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="proximo">
+    <h2>O próximo passo</h2>
+    <p>Se quiser olhar isso junto, é só pedir uma conversa.</p>
+    <p style="margin-top:20px"><a class="btn grande" href="https://cal.com/maiky-miguel-rh5mjb/40min?overlayCalendar=true" target="_blank" rel="noopener">Pedir uma conversa</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-branca.png" alt="Zayvon">
+    <span>Maiky Miguel · Zayvon Assessoria</span>
+    <p style="margin-top:12px">Material gratuito. Este material não promete resultado. Os critérios e valores são exemplos para você adaptar.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const pre = b.parentElement.querySelector('pre');
+    const label = b.textContent;
+    const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = label, 1800); };
+    const manual = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado: aperte Ctrl+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(ok).catch(manual); else manual();
+  }));
+</script>
+</body>
+</html>
