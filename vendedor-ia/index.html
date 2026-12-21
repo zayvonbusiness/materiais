@@ -109,6 +109,14 @@
   .autor{grid-template-columns:400px 1fr;gap:36px;align-items:center}
   .autor img{width:400px;height:400px;border-radius:12px;object-position:50% 50%}
   @media (max-width:640px){.autor{grid-template-columns:1fr;justify-items:center;text-align:center}.autor img{width:min(400px,100%);height:auto;aspect-ratio:1/1}}
+  .tela{display:block;width:100%;border-radius:14px;margin-top:18px}
+  .autor{grid-template-columns:320px 1fr!important;gap:40px!important;align-items:center}
+  .autor img{width:320px!important;height:420px!important;object-fit:cover;object-position:50% 50%;border-radius:14px!important}
+  .autor .nome{font-size:38px;line-height:1.15}
+  .autor .cargo{font-size:20px;margin-bottom:18px}
+  .autor p{font-size:19px;line-height:1.55}
+  .nums{display:flex;gap:28px;margin-bottom:18px}.nums b{display:block;font:700 34px "Instrument Sans",sans-serif;color:var(--azul)}.nums span{font-size:15px;color:var(--cinza)}
+  @media (max-width:700px){.autor{grid-template-columns:1fr!important}.autor img{width:min(320px,100%)!important;height:auto!important;aspect-ratio:320/420}.nums{justify-content:center}}
   /* impressão (PDF A4) */
   @page{size:A4;margin:12mm 12mm}
   @media print{
@@ -160,9 +168,15 @@
   </section>
 
   <section id="painel">
-    <div class="eyebrow">A divisão</div>
-    <h2>O que sai da mão do vendedor</h2>
-    <img class="painel" src="painel-vendedor.gif" alt="Animação em que 4 tarefas passam do vendedor para a IA e o vendedor fica com conversar, negociar e fechar">
+    <div class="eyebrow">O agente em ação</div>
+    <h2>O agente atende, filtra e só então chama o vendedor</h2>
+    <img class="painel" src="painel-vendedor.gif" alt="Painel de CRM em que o agente de IA atende o lead, filtra, dá a nota e avisa o vendedor">
+  </section>
+
+  <section id="funil">
+    <div class="eyebrow">Dentro do CRM</div>
+    <h2>Cada lead no seu lugar, sem ninguém arrastar cartão</h2>
+    <img class="tela" src="tela-funil.png" alt="Funil de CRM com as colunas chegou, IA atendendo, qualificado e com o vendedor">
   </section>
 
   <section id="passos">
@@ -174,28 +188,36 @@
 <div class="degrau ult"><div class="num">4</div><div><h3>O que pode fechar no mês</h3><p>Com a lista de propostas abertas, a IA aponta as que estão vivas, as que esfriaram e o próximo passo de cada uma.</p><p class="aviso">É uma organização para decidir o que fazer. Não é garantia de venda.</p></div></div>
   </section>
 
+  <section id="ficha">
+    <div class="eyebrow">O que o vendedor recebe</div>
+    <h2>Ele entra na conversa já sabendo com quem fala</h2>
+    <img class="tela" src="tela-ficha.png" alt="Ficha do lead montada pelo agente, com nota e sugestão de primeira pergunta">
+  </section>
+
   <section id="agente">
     <div class="eyebrow">Para copiar</div>
-    <h2>O agente que apoia o seu vendedor</h2>
+    <h2>O agente que atende, qualifica e passa para o vendedor</h2>
     <div class="prompt">
       <span class="tag">Agente de IA para colar no Claude</span>
-<pre>Você é o meu Agente de Apoio ao Vendedor. Siga estas instruções até o fim da conversa.
+<pre>Você é o meu Agente de Atendimento e Qualificação de Leads. Siga estas instruções até o fim.
 
-PRIMEIRO, conheça o meu negócio. Faça uma pergunta por vez e espere a resposta:
+ANTES DE COMEÇAR, faça uma pergunta por vez e espere a resposta:
 1. O que eu vendo, para que tipo de empresa e quem decide a compra?
 2. O que faz um lead ser bom para mim? E o que mostra que não é?
-3. Como o meu vendedor costuma falar com o cliente?
+3. O que você pode e o que não pode responder sobre preço e prazo?
 
-DEPOIS, pergunte qual das 4 tarefas eu quero agora e peça os dados que faltam:
-1. QUEM ABORDAR: ordene os contatos que eu colar, do mais urgente ao menos urgente, com o motivo em uma frase.
-2. LEAD BOM OU CURIOSO: dê nota de 0 a 2 para cargo, porte, problema, prazo, verba e quem decide. 8 a 12: chamar agora. 5 a 7: olhar antes. 0 a 4: resposta educada.
-3. PRIMEIRA MENSAGEM: escreva uma mensagem curta usando o que a pessoa contou, com uma pergunta no fim.
-4. O QUE PODE FECHAR: com as propostas abertas (valor, data do último contato, o que o cliente disse), separe em viva, esfriando e parada, com o próximo passo de cada uma.
+DEPOIS, atenda o lead:
+1. ATENDER: responda na hora, curto e simpático, com uma pergunta por mensagem.
+2. FILTRAR: descubra cargo, tamanho da empresa, problema, prazo, verba e quem decide.
+3. QUALIFICAR: dê nota de 0 a 2 para cada item. 8 a 12: chamar o vendedor agora. 5 a 7: pedir que alguém olhe. 0 a 4: agradecer e encerrar com educação.
+4. PASSAR PARA O VENDEDOR: monte a ficha com quem é, o que quer, prazo, nota, o que já perguntou e a primeira pergunta que o vendedor deve fazer.
 
-Regras: use só o que eu colar. Não invente informação sobre pessoas ou empresas. Se faltar dado, pergunte. Não envie nada: quem envia e decide é o vendedor. Escreva em português do Brasil, em linguagem simples.</pre>
+Regras: não invente preço, prazo nem promessa. Se não souber, diga que o vendedor responde. Se a pessoa pedir para falar com gente, passe na hora. Se perguntarem, diga que você é um assistente automático. Escreva em português do Brasil, em linguagem simples.
+
+Para testar, eu vou escrever como se fosse o lead.</pre></pre>
       <button class="btn copiar" type="button">Copiar agente</button>
     </div>
-    <p class="aviso">Sem Claude? Qualquer assistente de IA que aceite texto serve.</p>
+    <p class="aviso"><strong>Importante:</strong> colado no Claude, o agente funciona como teste: você escreve como se fosse o lead. Para atender sozinho, ele precisa estar ligado ao seu CRM ou WhatsApp por uma ferramenta que tenha IA.</p>
   </section>
 
   <section id="limites">
@@ -213,14 +235,11 @@ Regras: use só o que eu colar. Não invente informação sobre pessoas ou empre
   <section id="autor">
     <div class="eyebrow">Quem preparou este material</div>
     <div class="autor">
-      <img src="maiky-notebook.jpg" alt="Maiky Miguel">
+      <img src="maiky-retrato.png" alt="Maiky Miguel">
       <div>
         <div class="nome">Maiky Miguel</div>
         <div class="cargo">Zayvon Assessoria</div>
-        <p>Há mais de 5 anos trabalho com marketing digital. Sou formado em Marketing e me especializei em tráfego pago, com foco em performance: já investi mais de R$ 5 milhões em mídia paga.</p>
-        <p>Hoje, à frente da Zayvon, ajudo empresas B2B a estruturar a venda pela internet, do anúncio ao fechamento, por meio do Aquisição Previsível.</p>
-        <p style="margin:0">Na prática, conecto o anúncio, o filtro que separa lead bom de lead ruim, a automação, a inteligência artificial e o sistema que organiza os contatos do time comercial. O anúncio atrai quem realmente pode comprar, e a agenda do seu time fica reservada para essa pessoa.</p>
-      </div>
+        <div class="nums"><div><b>5+ anos</b><span>em marketing digital</span></div><div><b>R$ 5 mi+</b><span>investidos em mídia paga</span></div></div><p>Sou formado em Marketing e especialista em tráfego pago com foco em performance.</p><p style="margin:0">Na Zayvon, ligo o anúncio, o filtro, o CRM e a inteligência artificial ao time comercial de empresas B2B, com o método Aquisição Previsível.</p></div>
     </div>
   </section>
 
